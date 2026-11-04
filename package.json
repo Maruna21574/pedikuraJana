@@ -1,0 +1,1 @@
+{"name":"predikura-jana","private":true,"scripts":{"build":"sass --no-source-map --style=compressed --silence-deprecation=import assets/scss/main.scss assets/css/main.css","watch":"sass --watch --silence-deprecation=import assets/scss/main.scss assets/css/main.css"},"devDependencies":{"sass":"^1.80.0"}}

@@ -1,0 +1,189 @@
+// ================= HLAVIČKA PODSTRÁNKY =================
+.page-head { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3.2rem); background: $white; border-bottom: 1px solid $line;
+  h1 { margin: 0 0 .4em; font-size: clamp(2.6rem, 5.2vw, 4.6rem); }
+  p.lead { margin: 0; }
+}
+.crumbs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; font-size: .8rem; letter-spacing: .06em; color: $taupe-dk; a:hover { color: $ink; } span { color: $taupe; } }
+
+.block { padding: clamp(2.5rem, 5vw, 4.5rem) 0; }
+.block + .block { padding-top: 0; }
+
+// ================= PŘED / PO =================
+.compare { margin: 0;
+  &__stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: $r; background: $line; box-shadow: $shadow-sm; touch-action: pan-y; user-select: none; --pos: 50%; }
+  &__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  &__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  &__tag { position: absolute; top: 1rem; padding: .28rem .8rem; border-radius: 999px; background: rgba($ink, .72); color: $white; font-size: .66rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; pointer-events: none;
+    &--before { left: 1rem; } &--after { right: 1rem; } }
+  &__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: $white; box-shadow: 0 0 12px rgba(0,0,0,.35); pointer-events: none;
+    span { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: $white; box-shadow: 0 4px 16px rgba(0,0,0,.28);
+      &::before, &::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border: solid $ink; border-width: 0 0 1.5px 1.5px; }
+      &::before { left: 12px; transform: rotate(45deg); } &::after { right: 12px; transform: rotate(-135deg); } } }
+  &__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .9rem .2rem 0; font-family: $font-serif; font-size: 1.3rem; font-weight: 500; line-height: 1.15; color: $ink;
+    small { font-family: $font-sans; font-size: .7rem; font-weight: 500; letter-spacing: .14em; color: $taupe-dk; order: 2; } }
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.2rem;
+  &__btn { padding: .6rem 1.3rem; border: 1px solid $line; border-radius: 999px; background: $white; font-size: .76rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: all .3s $ease;
+    &:hover { border-color: $taupe; } &.is-active { background: $ink; border-color: $ink; color: $white; } } }
+.plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 1.6rem; > [hidden] { display: none; } }
+@include md { .plates { grid-template-columns: repeat(2, 1fr); } }
+@include sm { .plates { grid-template-columns: 1fr; } }
+
+.collages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; @include sm { grid-template-columns: 1fr; } }
+.collage { margin: 0; img { width: 100%; border-radius: $r; box-shadow: $shadow-sm; } figcaption { padding-top: .8rem; font-family: $font-serif; font-size: 1.3rem; font-weight: 500; color: $ink; small { display: block; font-family: $font-sans; font-size: .85rem; font-weight: 400; color: $taupe-dk; } } }
+.h-sec { margin: 0 0 1.6rem; }
+
+// ================= GALERIE =================
+.mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(150px, 18vw, 250px); grid-auto-flow: dense; gap: .8rem;
+  &__item { position: relative; display: block; overflow: hidden; border-radius: 14px; background: $line; cursor: zoom-in;
+    &:nth-child(5n + 1) { grid-column: span 2; grid-row: span 2; }
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s $ease; } &:hover img { transform: scale(1.05); } } }
+@include sm { .mosaic { grid-template-columns: repeat(2, 1fr); } }
+
+.frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 2rem; justify-content: start;
+  a { display: block; overflow: hidden; border-radius: 14px; box-shadow: $shadow-md; cursor: zoom-in; transition: transform .5s $ease; &:hover { transform: translateY(-5px); } }
+  img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; } }
+
+.lightbox { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; padding: 4rem 5rem; background: rgba($ink-deep, .95);
+  &[hidden] { display: none; }
+  &__img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  &__close, &__nav { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba($white, .35); border-radius: 50%; background: transparent; color: $white; font-size: 1.7rem; line-height: 1; transition: background .3s; &:hover { background: rgba($white, .15); } }
+  &__close { top: 1.2rem; right: 1.2rem; }
+  &__nav { top: 50%; margin-top: -26px; &--prev { left: 1rem; } &--next { right: 1rem; } } }
+@include sm { .lightbox { padding: 4.5rem .5rem; } .lightbox__nav { top: auto; bottom: 1rem; margin: 0; &--prev { left: calc(50% - 64px); } &--next { right: calc(50% - 64px); } } }
+
+// ================= VIDEO =================
+.video { margin: 0;
+  &__frame { position: relative; overflow: hidden; border-radius: $r; background: $ink-deep;
+    > img { width: 100%; height: auto; display: block; } video { display: block; width: 100%; background: #000; } }
+  &__play { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px; border: 0; border-radius: 50%; background: rgba($white, .94); box-shadow: 0 10px 36px rgba(0,0,0,.35); transition: transform .35s $ease;
+    span { position: absolute; top: 50%; left: 50%; margin: -10px 0 0 -6px; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent $ink; }
+    &:hover { transform: scale(1.1); } }
+  figcaption { padding-top: .8rem; font-size: .9rem; color: $taupe-dk; text-align: center; }
+}
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 300px)); gap: 1.5rem; }
+
+// ================= DETAIL SLUŽBY =================
+.d-hero { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3.5rem); background: $white; border-bottom: 1px solid $line;
+  &__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  &__num { display: inline-block; margin-bottom: 1rem; padding: .25rem .9rem; border: 1px solid $line; border-radius: 999px; font-size: .74rem; font-weight: 500; letter-spacing: .16em; color: $taupe-dk; }
+  h1 { font-size: clamp(2.5rem, 4.8vw, 4.2rem); margin-bottom: 1rem; }
+  &__media img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; border-radius: $r-lg; box-shadow: $shadow-md; }
+}
+@include md { .d-hero__grid { grid-template-columns: 1fr; } }
+
+.d-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 5vw, 4.5rem) 0; align-items: start;
+  &__aside { position: sticky; top: $header-h + 24px; order: 2; } &__main { order: 1; }
+  .prose { font-size: 1.1rem; p { max-width: 40rem; } p:first-child { font-size: 1.25rem; color: $ink; } }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: clamp(2.5rem, 5vw, 4rem) 0 1.3rem; }
+}
+@include md { .d-body { grid-template-columns: 1fr; &__aside { position: static; order: 0; } } }
+
+.sheet { padding: 1.8rem; background: $white; border: 1px solid $line; border-radius: $r; box-shadow: $shadow-sm;
+  &__row { display: flex; align-items: baseline; gap: .7rem; padding: .8rem 0; border-top: 1px solid $line; &:first-of-type { border-top: 0; }
+    strong { font-family: $font-serif; font-weight: 500; font-size: 1.2rem; line-height: 1.2; }
+    i { flex: 1; align-self: flex-end; margin-bottom: .4rem; border-bottom: 1px dotted $taupe; min-width: 1rem; }
+    b { font-family: $font-serif; font-size: 1.45rem; font-weight: 600; color: $ink; white-space: nowrap; } }
+  small { display: block; margin-top: -.4rem; padding-bottom: .5rem; color: $taupe-dk; font-size: .88rem; line-height: 1.45; }
+  &__big { margin: 0 0 .3rem; font-family: $font-serif; font-size: 2.8rem; font-weight: 500; line-height: 1; color: $ink; }
+  .btn { margin-top: 1.4rem; } .link { margin-top: 1.2rem; }
+}
+
+.steps { display: grid; gap: .8rem; counter-reset: s;
+  li { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1.3rem 1.5rem; background: $white; border: 1px solid $line; border-radius: $r; counter-increment: s;
+    &::before { content: counter(s); flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid $taupe; border-radius: 50%; font-family: $font-serif; font-size: 1.25rem; color: $taupe-dk; } }
+  h3 { margin: 0 0 .2rem; font-size: 1.35rem; } p { margin: 0; font-size: .97rem; }
+}
+
+.faq details { border-bottom: 1px solid $line; &:first-child { border-top: 1px solid $line; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-family: $font-serif; font-size: 1.35rem; font-weight: 500; color: $ink; cursor: pointer; list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; font-family: $font-sans; font-size: 1.5rem; font-weight: 300; color: $taupe; transition: transform .3s $ease; } }
+  &[open] summary::after { transform: rotate(45deg); }
+  p { padding-bottom: 1.2rem; margin: 0; max-width: 38rem; } }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; padding-bottom: clamp(3rem, 6vw, 5rem);
+  a { display: block; padding: 1.6rem 1.8rem; background: $white; border: 1px solid $line; border-radius: $r; transition: border-color .3s, transform .4s $ease;
+    small { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: $taupe-dk; }
+    strong { font-family: $font-serif; font-weight: 500; font-size: 1.5rem; line-height: 1.15; }
+    &:hover { border-color: $taupe; transform: translateY(-3px); } }
+  a + a { text-align: right; } }
+@include sm { .pager { grid-template-columns: 1fr; a + a { text-align: left; } } }
+
+// ================= CENÍK =================
+.menu { position: relative; width: min(800px, 100%); margin: 0 auto; padding: clamp(2rem, 5vw, 3.6rem) clamp(1.4rem, 5vw, 4rem); background: $white; border: 1px solid $line; border-radius: $r-lg; box-shadow: $shadow-md;
+  &__seal { width: 110px; height: 110px; margin: 0 auto 1rem; border-radius: 50%; }
+  &__title { margin: 0; text-align: center; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .2em; text-transform: uppercase; font-weight: 500; padding-left: .2em; }
+  &__orn { display: flex; align-items: center; justify-content: center; gap: .9rem; margin: .9rem auto 1.6rem; color: $taupe;
+    &::before, &::after { content: ""; width: 80px; height: 1px; background: currentColor; } i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; } }
+  &--flat { box-shadow: none; padding: 0; border: 0; background: none; }
+}
+.prices {
+  li { display: flex; align-items: baseline; gap: .8rem; padding: .8rem 0; }
+  a { display: block; }
+  .name { font-family: $font-serif; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; line-height: 1.15; color: $ink; transition: color .3s; }
+  a:hover .name { color: $taupe-dk; }
+  .note { display: block; font-size: .92rem; color: $taupe-dk; line-height: 1.4; }
+  .dots { flex: 1; align-self: flex-end; margin-bottom: .5rem; border-bottom: 1px dotted $taupe; min-width: 1rem; }
+  .sum { font-family: $font-serif; font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 600; color: $ink; white-space: nowrap; }
+}
+@include sm { .prices li { flex-wrap: wrap; .dots { display: none; } .sum { margin-left: auto; } } }
+.menu__special { margin: 1.6rem 0; padding: 1.2rem 1.5rem .8rem; background: $bg; border: 1px solid $line; border-radius: $r;
+  h2 { display: flex; align-items: center; gap: .7rem; margin: 0 0 .3rem; font-family: $font-sans; font-size: .8rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: $taupe-dk; } }
+.menu__note { display: flex; gap: 1rem; align-items: center; margin: 0; padding: 1rem 1.3rem; background: $bg; border-radius: $r; font-size: .95rem; line-height: 1.5; color: $taupe-dk; strong { color: $ink; } }
+.menu__trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid $line; text-align: center; font-size: .9rem;
+  div + div { border-left: 1px solid $line; } strong { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; } span { color: $taupe-dk; } }
+@include sm { .menu__trio { grid-template-columns: 1fr; gap: 1rem; div + div { border-left: 0; } } }
+
+.vs { margin-top: 1.5rem; background: $white; border-radius: $r; overflow: hidden; box-shadow: $shadow-sm;
+  th, td { padding: 1.2rem 1.5rem; border-top: 1px solid $line; text-align: left; vertical-align: top; font-size: .98rem; line-height: 1.55; }
+  thead th { border-top: 0; background: $ink; color: $white; font-family: $font-serif; font-weight: 500; font-size: 1.6rem; line-height: 1.1;
+    small { display: block; margin-top: .4rem; font-family: $font-sans; font-size: .85rem; font-weight: 400; color: rgba($white, .7); } }
+  tbody th { width: 18%; font-size: .74rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: $taupe-dk; background: $bg; }
+  td strong { font-weight: 500; }
+}
+@include md {
+  .vs, .vs tbody, .vs tr, .vs th, .vs td { display: block; } .vs thead { display: none; }
+  .vs tbody th { width: auto; padding-bottom: .4rem; } .vs td { border-top: 0; padding-top: .4rem; &::before { content: attr(data-l); display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: $taupe-dk; } } }
+
+// ================= POUKAZY =================
+.gv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; padding: clamp(3rem, 6vw, 5.5rem) 0;
+  &__card { position: relative; aspect-ratio: 1.58; max-width: 540px; padding: 2rem; border-radius: $r-lg; background: linear-gradient(135deg, #3b3b3b, $ink-deep); color: $white; box-shadow: $shadow-md; transform: rotate(-3deg); display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: center;
+    &::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba($taupe, .7); border-radius: calc(#{$r-lg} - 8px); }
+    img { width: clamp(84px, 13vw, 130px); aspect-ratio: 1; border-radius: 50%; }
+    b { display: block; font-family: $font-serif; font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.05; letter-spacing: .08em; text-transform: uppercase; }
+    span { display: block; margin-top: 1rem; font-family: $font-serif; font-style: italic; font-size: 1.15rem; color: $taupe; }
+    small { display: block; margin-top: .6rem; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: rgba($white, .55); } }
+  &__list { margin: 1.6rem 0; counter-reset: g;
+    li { display: flex; gap: 1rem; padding: 1rem 0; border-top: 1px solid $line; counter-increment: g; &:last-child { border-bottom: 1px solid $line; }
+      &::before { content: counter(g, decimal-leading-zero); font-family: $font-serif; font-style: italic; font-size: 1.25rem; color: $taupe-dk; min-width: 2rem; } } }
+}
+@include md { .gv { grid-template-columns: 1fr; } .gv__card { margin-inline: auto; transform: rotate(-2deg); } }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+  div { padding: 1.8rem; background: $white; border: 1px solid $line; border-radius: $r; }
+  b { display: inline-block; margin-bottom: 1rem; font-family: $font-serif; font-style: italic; font-weight: 500; font-size: 1.3rem; color: $taupe-dk; }
+  h3 { font-size: 1.6rem; } p { margin: 0; font-size: .97rem; } }
+@include md { .how { grid-template-columns: 1fr; } }
+
+// ================= KONTAKT =================
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(2.5rem, 5vw, 4.5rem) 0; align-items: start;
+  &__tel { display: block; margin: 0 0 1.6rem; font-family: $font-serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 500; line-height: 1; color: $ink; transition: color .3s; &:hover { color: $taupe-dk; } }
+  dl { margin: 0; background: $white; border: 1px solid $line; border-radius: $r; padding: .4rem 1.6rem; }
+  dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid $line; align-items: baseline; &:first-child { border-top: 0; } }
+  dt { font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: $taupe-dk; }
+  dd { margin: 0; font-family: $font-serif; font-size: 1.4rem; font-weight: 500; line-height: 1.2; color: $ink; a:hover { color: $taupe-dk; } }
+}
+@include md { .contact { grid-template-columns: 1fr; } .contact dl > div { grid-template-columns: 1fr; gap: .2rem; } }
+.map { position: relative; min-height: 420px; height: 100%; overflow: hidden; border-radius: $r-lg; background: $line; box-shadow: $shadow-sm;
+  > img, iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  > img { filter: grayscale(.5) brightness(.65); }
+  &__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; text-align: center; color: $white; p { margin: 0; font-size: .95rem; } } }
+
+.frames .mosaic__item, .collage .mosaic__item { grid-column: auto; grid-row: auto; aspect-ratio: auto; background: none; }
+.h-sec { margin: 0 0 1.6rem; }
+
+.video__frame { aspect-ratio: 3 / 3.9; > img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } }
+.sheet__row i { display: none; } .sheet__row { justify-content: space-between; }

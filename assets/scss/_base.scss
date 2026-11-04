@@ -1,0 +1,100 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: $header-h + 16px; }
+
+body {
+  margin: 0; background: $bg; color: $ink-soft;
+  font-family: $font-sans; font-weight: 400; font-size: 1.0625rem; line-height: 1.7;
+  font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+img, video, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+address { font-style: normal; }
+table { border-collapse: collapse; width: 100%; }
+
+h1, h2, h3, h4 { margin: 0 0 .5em; color: $ink; font-family: $font-serif; font-weight: 500; line-height: 1.08; letter-spacing: -.005em;
+  em { font-style: italic; font-weight: 500; color: $accent; } }
+h1 { font-size: clamp(2.8rem, 5.6vw, 5.2rem); line-height: 1.02; }
+h2 { font-size: clamp(2.1rem, 3.8vw, 3.3rem); }
+h3 { font-size: 1.5rem; }
+p { margin: 0 0 1.1em; }
+strong { font-weight: 500; color: $ink; }
+
+:focus-visible { outline: 2px solid $taupe; outline-offset: 3px; border-radius: 4px; }
+::selection { background: $taupe; color: $white; }
+
+.wrap   { width: min(1240px, calc(100% - #{$gutter} * 2)); margin-inline: auto; }
+.narrow { width: min(880px,  calc(100% - #{$gutter} * 2)); margin-inline: auto; }
+.center { text-align: center; }
+.icon   { flex: none; }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 300; padding: .6rem 1rem; background: $ink; color: $white; border-radius: 8px; &:focus { top: 1rem; } }
+
+.label { margin: 0 0 1rem; font-size: .76rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: $accent; }
+.label--light { color: $taupe; }
+.lead  { font-size: 1.2rem; line-height: 1.65; color: $ink-soft; max-width: 40rem; }
+
+// ---------- Tlačítka ----------
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; padding: .95rem 1.8rem; border: 1px solid transparent; border-radius: 999px;
+  font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.2; white-space: nowrap;
+  transition: background .3s $ease, color .3s $ease, border-color .3s $ease, transform .3s $ease, box-shadow .3s $ease;
+  &:hover { transform: translateY(-2px); }
+  &--solid { background: $ink; color: $white; &:hover { background: $ink-deep; box-shadow: $shadow-md; } }
+  &--outline { border-color: $ink; color: $ink; &:hover { background: $ink; color: $white; } }
+  &--light { background: $white; color: $ink; &:hover { box-shadow: 0 12px 30px rgba(0,0,0,.2); } }
+  &--ghost { border-color: rgba($white, .6); color: $white; &:hover { background: rgba($white, .12); border-color: $white; } }
+  &--small { padding: .65rem 1.25rem; font-size: .72rem; }
+  &--block { width: 100%; }
+}
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin: 1.8rem 0 0; }
+
+.link { display: inline-flex; align-items: center; gap: .6rem; font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: $ink;
+  .icon { transition: transform .3s $ease; } &:hover .icon { transform: translateX(5px); }
+  &--light { color: $white; }
+}
+
+// ---------- Hlavička ----------
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 200; height: $header-h; background: rgba($bg, .96); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s;
+  &.is-scrolled { border-color: $line; box-shadow: 0 6px 24px rgba($ink, .05); }
+  &__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .brand img { width: 94px; height: 94px; border-radius: 50%; transition: width .3s, height .3s; }
+}
+.nav { display: flex; align-items: center; gap: 2.2rem;
+  ul { display: flex; gap: 1.9rem; }
+  a:not(.btn) { position: relative; padding: .4rem 0; font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: $ink;
+    &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: $taupe; transform: scaleX(0); transform-origin: left; transition: transform .35s $ease; }
+    &:hover::after, &[aria-current="page"]::after { transform: scaleX(1); } }
+}
+.burger { display: none; position: relative; width: 46px; height: 46px; border: 0; background: none; padding: 0;
+  span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: $ink; transition: transform .35s $ease, top .35s $ease;
+    &:first-child { top: 17px; } &:last-child { top: 27px; } }
+  &[aria-expanded="true"] span { &:first-child { top: 22px; transform: rotate(45deg); } &:last-child { top: 22px; transform: rotate(-45deg); } } }
+@include lg { .nav { gap: 1.4rem; ul { gap: 1.3rem; } } }
+@include md {
+  .burger { display: block; }
+  .nav { position: fixed; inset: $header-h 0 0 0; flex-direction: column; justify-content: center; gap: 2rem; padding: 2rem; background: $bg;
+    opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s $ease, transform .3s $ease, visibility .3s;
+    ul { flex-direction: column; gap: 1.2rem; text-align: center; }
+    a:not(.btn) { font-family: $font-serif; font-size: 2rem; font-weight: 500; letter-spacing: 0; text-transform: none; &::after { display: none; } } }
+  .site-header.is-open .nav { opacity: 1; visibility: visible; transform: none; }
+}
+
+main { display: block; min-height: 60vh; padding-top: $header-h; }
+
+// ---------- Sekce ----------
+.section { padding: clamp(4rem, 8vw, 7rem) 0; &--white { background: $white; } &--tight { padding-block: clamp(2.5rem, 5vw, 4rem); } }
+.section-head { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3.2rem);
+  &--center { margin-inline: auto; text-align: center; }
+  p:last-child { margin-bottom: 0; } }
+
+// ---------- Reveal ----------
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s $ease, transform .8s $ease; transition-delay: var(--d, 0s); &.is-visible { opacity: 1; transform: none; } }
+.js .wipe { opacity: 0; transform: scale(.985); transition: opacity 1s $ease, transform 1.2s $ease; &.is-visible { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .js .wipe { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+}

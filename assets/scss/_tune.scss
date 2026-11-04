@@ -1,0 +1,478 @@
+// Ladění po změně písma (Playfair Display + Inter) a kontrastu na tmavém pozadí.
+
+// ---------- Typografie ----------
+body { font-size: 1.0625rem; line-height: 1.7; }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.01em; font-weight: 600; em { font-weight: 500; } }
+h1 { font-size: clamp(2.4rem, 4.9vw, 4.5rem); line-height: 1.1; }
+h2 { font-size: clamp(1.9rem, 3.5vw, 3.1rem); }
+h3 { font-size: 1.3rem; }
+.lead { font-size: 1.15rem; line-height: 1.7; }
+
+.page-head h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+.d-hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.7rem); }
+.card h3 { font-size: 1.4rem; }
+.cards > .card:last-child:nth-child(3n + 1) h3 { font-size: 1.9rem; }
+.card__badge { font-size: 1rem; }
+.card__num { font-size: 1.25rem; }
+.sheet__row strong { font-size: 1.05rem; } .sheet__row b { font-size: 1.2rem; } .sheet__big { font-size: 1.6rem; line-height: 1.2; }
+.prices .name { font-size: clamp(1.1rem, 1.7vw, 1.35rem); } .prices .sum { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.menu__title { font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: .14em; font-weight: 500; }
+.menu__special h2 { font-weight: 600; }
+.faq summary { font-size: 1.15rem; font-weight: 500; }
+.steps h3 { font-size: 1.2rem; } .steps li::before { font-size: 1.05rem; }
+.pager strong { font-size: 1.3rem; }
+.contact dd { font-size: 1.2rem; font-weight: 500; } .contact__tel { font-size: clamp(2rem, 4vw, 3.2rem); }
+.how h3 { font-size: 1.35rem; } .how b { font-size: 1.1rem; }
+.vs thead th { font-size: 1.3rem; }
+.compare figcaption { font-size: 1.1rem; font-weight: 500; }
+.collage figcaption { font-size: 1.1rem; }
+.process li strong { font-size: 1.25rem; font-weight: 500; } .process li::before { font-size: 1.2rem; }
+.gv__card b { font-size: clamp(1.2rem, 2.4vw, 1.8rem); letter-spacing: .06em; } .gv__card span { font-size: 1rem; }
+.gv__list li::before { font-size: 1.1rem; }
+.hero__card a { font-size: 1.4rem; }
+.nav a:not(.btn) { font-size: .76rem; }
+.eyebrow, .label { font-weight: 600; }
+body, p, li, td { font-weight: 400; }
+
+// ---------- Kontrast na tmavém pozadí ----------
+.page-head, .d-hero, .section--dark, .gift {
+  .label, .label--light { color: $taupe-lt; }
+  h1 em, h2 em, h3 em { color: $taupe-lt; }
+}
+.page-head .lead, .d-hero .lead { color: rgba($white, .92); }
+.page-head .crumbs, .d-hero .crumbs { color: $taupe-lt;
+  a { color: $taupe-lt; &:hover { color: $white; } }
+  span { color: $white; }
+  span[aria-hidden] { color: rgba($white, .5); } }
+.d-hero__num { color: $taupe-lt; border-color: rgba($white, .4); }
+
+.section--dark { color: rgba($white, .9); }
+.process li span { color: rgba($white, .85); }
+.process .video figcaption { color: rgba($white, .75); }
+
+.gift { color: rgba($white, .92); p { color: rgba($white, .92); } }
+
+// tmavý text na taupe
+.band__item p, .cta__box p { color: $ink; }
+.cta__box .label { color: $ink; }
+
+// ---------- Hero (úvod): fotka přes celou plochu + světlý panel ----------
+.hero { position: relative; display: flex; align-items: flex-end; min-height: max(calc(100svh - 140px), 640px); padding: calc(#{$header-h} + 2rem) 0 clamp(1.5rem, 4vw, 3.5rem); background: $ink-deep; color: $ink-soft; overflow: hidden;
+  &__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba($ink-deep, .55), rgba($ink-deep, 0) 55%); }
+  &__inner { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  &__panel { width: min(580px, 100%); padding: clamp(1.8rem, 3.5vw, 3rem); background: rgba($bg, .97); border-radius: $r-lg; box-shadow: $shadow-md;
+    .label { color: $taupe-dk; }
+    h1 { margin-bottom: 1rem; color: $ink; font-size: clamp(2.3rem, 4.4vw, 3.9rem); em { color: $taupe-dk; } }
+    .hero__lead { margin-bottom: 0; color: $ink-soft; font-size: 1.05rem; max-width: none; }
+    .btn--solid { background: $ink; color: $white; &:hover { background: $taupe-dk; } }
+    .btn--outline { border-color: $ink; color: $ink; &:hover { background: $ink; color: $white; } }
+    .btn-row { margin-top: 1.6rem; } }
+  &__call { display: none; padding: 1.1rem 1.6rem; background: $white; border-radius: $r; box-shadow: $shadow-md;
+    small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: $taupe-dk; }
+    a { font-family: $font-serif; font-size: 1.4rem; font-weight: 600; color: $ink; line-height: 1.2; } }
+}
+@media (min-width: 900px) { .hero__call { display: block; } }
+
+// Světlá hlavička na úvodu (nad fotkou)
+.site-header--solid { border-color: transparent; }
+
+// Hlavička jako plovoucí bílý boxík
+.site-header { height: auto; padding-top: 26px; background: transparent; border-bottom: 0; box-shadow: none; pointer-events: none;
+  &.is-scrolled { border-color: transparent; box-shadow: none; }
+  &__inner { height: 86px; padding: 0 1.1rem 0 1rem; background: $white; border-radius: 18px; box-shadow: 0 10px 34px rgba($ink-deep, .14), 0 1px 3px rgba($ink-deep, .06); pointer-events: auto; }
+  .brand img { width: 68px; height: 68px; }
+  .nav { pointer-events: auto; }
+}
+.site-header.is-scrolled .brand img { width: 68px; height: 68px; }
+@include md {
+  .site-header { padding-top: 18px; &__inner { height: 68px; border-radius: 16px; } .brand img { width: 52px !important; height: 52px !important; } .nav { inset: 96px 0 0 0; } }
+}
+
+// ---------- Rezervační formulář ----------
+.booking { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+  &__info { position: sticky; top: $header-h + 24px; padding: clamp(1.8rem, 3.5vw, 2.6rem); background: $ink-deep; border-radius: $r-lg; color: rgba($white, .88);
+    .label { color: $taupe-lt; }
+    ol { counter-reset: b; margin: 0 0 2rem; }
+    li { position: relative; padding: 1rem 0 1rem 3rem; border-top: 1px solid rgba($white, .15); counter-increment: b;
+      &::before { content: counter(b); position: absolute; left: 0; top: 1rem; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid $taupe; border-radius: 50%; font-family: $font-serif; color: $taupe-lt; }
+      strong { display: block; color: $white; font-family: $font-serif; font-size: 1.15rem; } span { font-size: .95rem; } } }
+  &__contact { padding-top: 1.4rem; border-top: 1px solid rgba($white, .15);
+    p { margin: 0 0 .2rem; font-size: .9rem; } a { display: block; font-family: $font-serif; font-size: 1.6rem; font-weight: 600; color: $white; &:hover { color: $taupe-lt; } }
+    address { margin-top: .5rem; font-size: .95rem; } }
+  &__form { padding: clamp(1.6rem, 3.5vw, 2.8rem); background: $white; border-radius: $r-lg; box-shadow: $shadow-md; }
+}
+@include md { .booking { grid-template-columns: 1fr; } .booking__info { position: static; } }
+
+.field { margin-bottom: 1.2rem;
+  label { display: block; margin-bottom: .4rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: $ink; small { font-weight: 400; letter-spacing: 0; text-transform: none; color: $taupe-dk; font-size: .8rem; } }
+  input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
+    width: 100%; padding: .9rem 1rem; border: 1.5px solid $line; border-radius: 12px; background: $bg; font: inherit; font-size: 1rem; color: $ink;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+    &:focus { outline: none; border-color: $ink; background: $white; box-shadow: 0 0 0 4px rgba($taupe, .25); } }
+  textarea { resize: vertical; min-height: 110px; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, $ink 50%), linear-gradient(135deg, $ink 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 2.4rem; }
+  &.has-error input, &.has-error select, &.has-error textarea { border-color: #B3402F; background: #FDF4F2; }
+  &__err { display: block; margin-top: .4rem; font-size: .85rem; font-weight: 500; color: #B3402F; }
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; @include sm { grid-template-columns: 1fr; } }
+.check { display: flex !important; gap: .8rem; align-items: flex-start; margin: 0 !important; font-size: .92rem !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; color: $ink-soft !important;
+  input { flex: none; width: 20px; height: 20px; margin-top: .15rem; accent-color: $ink; } }
+.form-alert { margin: 0 0 1.2rem; padding: .9rem 1.1rem; border-radius: 12px; background: #FDF4F2; border: 1px solid #E8B9B0; color: #8A2F20; font-weight: 500; }
+.form-note { margin: 1rem 0 0; font-size: .85rem; color: $taupe-dk; text-align: center; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notice-ok { padding: 2rem 1rem; text-align: center;
+  &__icon { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 1rem; border-radius: 50%; background: $taupe; color: $white; }
+  h2 { margin-bottom: .4rem; } p { max-width: 28rem; margin: 0 auto 1.6rem; } }
+
+// ---------- Jednobarevné nadpisy, bez číslování a bez dekorativních kruhů ----------
+h1 em, h2 em, h3 em, h4 em { font-style: normal; font-weight: inherit; color: inherit !important; }
+
+// číslované seznamy -> jednoduchá tečka
+.steps li::before, .process li::before, .booking__info li::before, .gv__list li::before {
+  content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 0; background: $taupe; font-size: 0;
+}
+.steps li { align-items: flex-start; gap: 1rem; &::before { margin-top: .55rem; } }
+.process li { padding-left: 1.8rem; &::before { top: 1.65rem; } }
+.booking__info li { padding-left: 1.8rem; &::before { top: 1.45rem; width: 9px; height: 9px; background: $taupe-lt; } }
+.gv__list li { gap: .9rem; align-items: baseline; &::before { transform: translateY(-1px); min-width: 9px; } }
+
+// dekorace z kruhů a posunutých bloků pryč
+.page-head::before, .page-head::after, .d-hero::after, .gift::after, .cta__box::before { display: none; }
+.d-hero__media::before, .split__media::before { display: none; }
+.split__media > img, .d-hero__media img { box-shadow: $shadow-md; }
+.gv__card { transform: none; }
+
+// ---------- Úzký řádek pod hero (nahrazuje tři sloupce na taupe) ----------
+.strip-line { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 0; margin: 0; padding: 1.1rem $gutter; background: $white; border-bottom: 1px solid $line;
+  font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: $ink;
+  span { display: inline-flex; align-items: center;
+  }
+  span + span::before { content: ""; width: 5px; height: 5px; margin: 0 1.6rem; border-radius: 50%; background: $taupe; } }
+@include sm { .strip-line { flex-direction: column; align-items: center; span + span::before { display: none; } } }
+
+// Větší logo v hlavičce (zmenšuje se jen při posunu stránky a na mobilu)
+
+// Nižší hero: kompaktnější panel, aby nezakrýval logo na stěně
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+@include sm { .hero { min-height: max(calc(100svh - 80px), 600px); padding-top: calc(#{$header-h} + 1rem); } .hero__panel { padding: 1.4rem 1.2rem; .btn-row { flex-direction: column; align-items: stretch; .btn { justify-content: center; } } } }
+.hero__panel { width: min(520px, 100%); padding: clamp(1.4rem, 2.6vw, 2.2rem);
+  h1 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); margin-bottom: .7rem; }
+  .hero__lead { font-size: 1rem; }
+  .btn-row { margin-top: 1.2rem; } }
+
+// ---------- Kontakt: plochý, bez boxů ----------
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kt__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: $white; color: $ink; border: 1px solid $taupe-lt; }
+.kt { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem); }
+.kt__top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: stretch; }
+.kt__info { margin: 0; border-top: 1px solid $taupe-lt;
+  > div { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid $taupe-lt; }
+  dt { margin: 0; }
+  dd { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; color: $ink-soft;
+    > span { font-size: .95rem; } a:not(.btn):not(.link) { color: $ink; font-size: 1.1rem; &:hover { color: $taupe-dk; } } }
+  address { font-family: $font-serif; font-size: 1.35rem; font-weight: 600; line-height: 1.3; color: $ink; }
+  .kt__phone { font-family: $font-serif; font-size: clamp(1.5rem, 2.4vw, 2rem) !important; font-weight: 600; line-height: 1.15; }
+  .btn { margin-top: .3rem; } }
+.kt .map { min-height: 380px; height: 100%; box-shadow: none; border-radius: $r;
+  > img { filter: grayscale(.2) brightness(.8); opacity: 1; }
+  &__overlay { align-items: center; justify-content: center;
+    p { padding: .7rem 1.1rem; border-radius: 12px; background: rgba($white, .94); color: $ink; font-weight: 500; font-size: .92rem; }
+    .btn--light { background: $ink; color: $white; } } }
+.kt__form { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid $taupe-lt;
+  h2 { margin: 0 0 .8rem; } p { margin: 0; color: $ink-soft; max-width: 22rem; }
+  textarea { min-height: 140px; }
+  .field input[type="text"], .field textarea { background: $white; } }
+@include md {
+  .kt__top, .kt__form { grid-template-columns: 1fr; }
+  .kt .map { width: 100%; height: auto; aspect-ratio: auto; min-height: 260px; }
+  .kt__info > div { grid-template-columns: 52px 1fr; } }
+
+
+
+// ---------- Právní stránky ----------
+.legal { max-width: 52rem; margin-inline: auto;
+  h2 { margin: 2.4rem 0 .8rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); &:first-child { margin-top: 0; } }
+  p, li { color: $ink-soft; line-height: 1.7; } ul { padding-left: 1.2rem; list-style: disc; li { margin-bottom: .6rem; } }
+  a { color: $ink; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $taupe-dk; } }
+  code { padding: .1rem .4rem; border-radius: 6px; background: $line; font-size: .88em; }
+  &__link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: $ink; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; &:hover { color: $taupe-dk; } }
+  &__table { margin: 1rem 0; overflow-x: auto; border: 1px solid $line; border-radius: 14px; background: $white;
+    table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: .85rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid $line; color: $ink-soft; }
+    th { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: $taupe-dk; background: $bg; }
+    tr:last-child td { border-bottom: 0; } } }
+
+// ---------- Cookie lišta (styl CookieYes) ----------
+.cc { position: fixed; z-index: 90; left: 1.25rem; bottom: 1.25rem; width: min(26rem, calc(100vw - 2.5rem)); padding: 1.4rem 1.5rem 1.3rem; border: 1px solid $line; border-radius: 18px; background: $white; box-shadow: $shadow-md; color: $ink-soft;
+  &[hidden], &-modal[hidden], &-revisit[hidden] { display: none; }
+  &__title { margin: 0 0 .5rem; font-family: $font-serif; font-size: 1.2rem; font-weight: 600; color: $ink; }
+  &__text { margin: 0 0 1.1rem; font-size: .9rem; line-height: 1.55; a { color: $ink; text-decoration: underline; text-underline-offset: 3px; } }
+  &__actions { display: flex; flex-wrap: wrap; gap: .5rem; .cc__btn { flex: 1 1 auto; } }
+  &__btn { padding: .65rem 1rem; border: 1.5px solid $ink; border-radius: 999px; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .25s, color .25s;
+    &--ghost { background: transparent; color: $ink; &:hover { background: $ink; color: $white; } }
+    &--solid { background: $ink; color: $white; &:hover { background: $taupe-dk; border-color: $taupe-dk; } } } }
+.cc-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgba($ink-deep, .55);
+  &__box { display: flex; flex-direction: column; width: min(40rem, 100%); max-height: min(44rem, 92vh); border-radius: 20px; background: $white; box-shadow: $shadow-md; overflow: hidden; }
+  &__head { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; border-bottom: 1px solid $line; h2 { margin: 0; font-size: 1.3rem; } }
+  &__close { width: 38px; height: 38px; border: 0; border-radius: 50%; background: $bg; font-size: 1.5rem; line-height: 1; color: $ink; cursor: pointer; &:hover { background: $line; } }
+  &__body { padding: 1.3rem 1.5rem; overflow-y: auto; font-size: .92rem; line-height: 1.6; color: $ink-soft; p { margin: 0 0 1rem; } a { color: $ink; text-decoration: underline; text-underline-offset: 3px; } }
+  &__note { font-size: .85rem; }
+  &__foot { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem 1.5rem; border-top: 1px solid $line; .cc__btn { flex: 1 1 auto; } } }
+.cc-cat { margin-bottom: 1rem; padding: 1rem 1.1rem; border: 1px solid $line; border-radius: 14px; background: $bg;
+  p { margin: .5rem 0 0; font-size: .88rem; }
+  code { padding: .1rem .35rem; border-radius: 6px; background: $line; font-size: .86em; }
+  &__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; h3 { margin: 0; font-size: 1rem; font-weight: 600; color: $ink; } }
+  &__always { font-size: .8rem; font-weight: 600; color: $taupe-dk; } }
+.cc-switch { position: relative; flex: none; width: 46px; height: 26px; cursor: pointer;
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  &__ui { position: absolute; inset: 0; border-radius: 999px; background: $taupe-lt; transition: background .25s;
+    &::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: $white; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .25s $ease; } }
+  input:checked + &__ui { background: $ink; &::after { transform: translateX(20px); } }
+  input:focus-visible + &__ui { outline: 2px solid $ink; outline-offset: 3px; } }
+.cc-revisit { position: fixed; z-index: 80; left: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid $line; border-radius: 50%; background: $white; box-shadow: $shadow-sm; color: $ink; cursor: pointer; transition: transform .3s $ease, background .3s, color .3s;
+  &:hover { transform: scale(1.08); background: $ink; color: $white; } }
+@include sm {
+  .cc { left: .75rem; right: .75rem; bottom: .75rem; width: auto; }
+  .cc-revisit { left: .75rem; bottom: .75rem; }
+  .cc__actions .cc__btn, .cc-modal__foot .cc__btn { flex-basis: 100%; } }
+
+// ---------- Hlavička podstránky s fotkou na pozadí ----------
+.page-head { isolation: isolate; min-height: clamp(340px, 38vw, 440px); display: flex; align-items: flex-end;
+  &__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  &::before { display: block; content: ""; position: absolute; inset: 0; z-index: -1; right: 0; bottom: 0; width: auto; height: auto; aspect-ratio: auto; box-shadow: none; border: 0; border-radius: 0;
+    background: linear-gradient(90deg, rgba($ink-deep, .9) 0%, rgba($ink-deep, .68) 55%, rgba($ink-deep, .4) 100%), linear-gradient(0deg, rgba($ink-deep, .55), transparent 55%); }
+  .lead { max-width: 40rem; } }
+@include md { .page-head::before { background: linear-gradient(0deg, rgba($ink-deep, .88), rgba($ink-deep, .6)); } }
+
+// ---------- Kontakt: banner se sociálními sítěmi ----------
+.cta--social { padding-top: 0; padding-bottom: clamp(3rem, 6vw, 5rem);
+  .cta__actions { flex-wrap: nowrap; .btn { white-space: nowrap; gap: .6rem; } } }
+@include sm { .cta--social .cta__actions { flex-wrap: wrap; .btn { flex: 1 1 100%; justify-content: center; } } }
+
+// ---------- Kontakt: pruh s online rezervací ----------
+.kt__book { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.8rem, 3.5vw, 2.8rem) clamp(1.8rem, 4vw, 3.5rem); border-radius: $r-lg; background: $ink-deep; color: rgba($white, .85);
+  h2 { margin: 0 0 .4rem; color: $white; font-size: clamp(1.8rem, 3vw, 2.6rem); em { color: $taupe-lt; } } p { margin: 0; max-width: 30rem; color: rgba($white, .8); }
+  .btn { flex: none; } }
+.kt__book + .kt__form { margin-top: clamp(2.5rem, 5vw, 4rem); }
+@include md { .kt__book { flex-direction: column; align-items: flex-start; } }
+
+// ---------- Vlastní výběr data ----------
+.dp { position: relative;
+  &__input { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B3631' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 20px; padding-right: 3rem !important; }
+  &__pop { position: absolute; z-index: 20; top: calc(100% + .5rem); left: 0; width: min(21rem, 100%); min-width: 17.5rem; padding: 1rem; border: 1px solid $line; border-radius: 16px; background: $white; box-shadow: $shadow-md;
+    &[hidden] { display: none; } }
+  &__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem;
+    strong { font-family: $font-serif; font-size: 1.05rem; font-weight: 600; color: $ink; } }
+  &__navs { display: flex; gap: .25rem; }
+  &__nav { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: $bg; font-size: 1.4rem; line-height: 1; color: $ink; cursor: pointer; transition: background .25s, color .25s;
+    &:hover:not(:disabled) { background: $ink; color: $white; } &:disabled { opacity: .3; cursor: default; } }
+  &__week, &__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  &__week { margin-bottom: .3rem; span { padding: .3rem 0; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: $taupe-dk; } }
+  &__day { aspect-ratio: 1; border: 1.5px solid transparent; border-radius: 50%; background: none; font: inherit; font-size: .9rem; color: $ink; cursor: pointer; transition: background .2s, color .2s;
+    &:hover:not(:disabled) { background: $line; }
+    &.is-weekend { color: $taupe-dk; }
+    &.is-today { border-color: $taupe; }
+    &.is-selected { background: $ink; border-color: $ink; color: $white; }
+    &:disabled { opacity: .28; cursor: default; }
+    &:focus-visible { outline: 2px solid $ink; outline-offset: 2px; } } }
+
+.field input.dp__input { background-color: $bg; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B3631' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 20px; padding-right: 3rem; &:focus { background-color: $white; } }
+
+// ---------- Rezervace: moderní karty ----------
+.booking { gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch;
+  &__info { position: relative; top: auto; align-self: start; height: fit-content; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-start; gap: 2rem; overflow: hidden; padding: clamp(1.8rem, 3.5vw, 2.8rem); border-radius: 32px; background: $ink-deep; color: rgba($white, .88); box-shadow: $shadow-md;
+    &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(165deg, $grad-a 0%, $grad-b 100%); }
+    ol { margin: 0; counter-reset: b; display: grid; gap: 1.1rem; }
+    li { position: relative; display: block; padding: 0 0 0 4rem; min-height: 3rem; border: 0; counter-increment: b;
+      &::before { content: counter(b); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba($white, .35); border-radius: 50%; background: rgba($white, .12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: $font-serif; font-size: 1.15rem; font-weight: 600; line-height: 1; color: $white; }
+      &:not(:last-child)::after { content: ""; position: absolute; left: 21.5px; top: 52px; bottom: -1.1rem; width: 1px; background: linear-gradient(rgba($white, .35), rgba($white, 0)); }
+      strong { display: block; margin-bottom: .15rem; font-family: $font-serif; font-size: 1.25rem; color: $white; }
+      span { font-size: .95rem; color: rgba($white, .8); } } }
+  &__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 55% 100%; }
+  &__kicker { margin: 0 0 1.4rem; font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: $taupe-lt; }
+  &__contact { display: grid; gap: .7rem; padding: 0; border: 0; }
+  &__row { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; border: 1px solid rgba($white, .22); border-radius: 20px; background: rgba($white, .1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: $white; transition: background .3s, border-color .3s;
+    .kt__ico { flex: none; width: 46px; height: 46px; border: 0; background: $white; color: $ink; }
+    small { display: block; font-size: .8rem; color: rgba($white, .75); }
+    strong { font-family: $font-serif; font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: $white; }
+    address { font-style: normal; font-size: .98rem; line-height: 1.4; } }
+  &__form { padding: clamp(1.8rem, 3.5vw, 3rem); background: $white; border-radius: 32px; box-shadow: $shadow-md;
+    .field input[type="text"], .field input[type="tel"], .field input[type="email"], .field select, .field textarea, .field input.dp__input { background-color: $bg; }
+    .field input:focus, .field select:focus, .field textarea:focus, .field input.dp__input:focus { background-color: $white; } } }
+.booking__contact a.booking__row { display: flex; font-family: $font-sans; font-size: 1rem; font-weight: 400; color: $white; &:hover { color: $white; background: rgba($white, .18); border-color: rgba($white, .45); } }
+.booking__contact .booking__row small { font-family: $font-sans; }
+.booking__contact .booking__row address { color: $white; }
+@include md { .booking { grid-template-columns: 1fr; } .booking__info { position: relative; } }
+@include sm { .booking__form { padding: 1.4rem 1.2rem; border-radius: 24px; } .booking__info { padding: 1.6rem 1.3rem; border-radius: 24px; } .booking__row strong { font-size: 1.25rem; } }
+
+// ---------- Menu: rozbalovací nabídky ----------
+.nav li.has-sub { position: relative; display: flex; align-items: center; gap: .1rem; color: $ink; }
+.sub-toggle { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  svg { stroke-width: 1.8; transition: transform .3s $ease; } }
+.has-sub.is-open .sub-toggle svg, .has-sub:hover .sub-toggle svg, .has-sub:focus-within .sub-toggle svg { transform: rotate(180deg); }
+
+.nav .sub { position: absolute; z-index: 5; top: calc(100% + .9rem); left: 50%; display: block; width: 21rem; padding: .6rem; background: $white; border: 1px solid rgba($taupe, .25); border-radius: 22px; box-shadow: 0 24px 60px rgba($ink-deep, .18), 0 2px 8px rgba($ink-deep, .06); opacity: 0; visibility: hidden; transform: translate(-50%, 10px); transition: opacity .25s $ease, transform .3s $ease, visibility .25s;
+  &::before { content: ""; position: absolute; left: 0; right: 0; top: -1rem; height: 1rem; }
+  &--wide { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem; width: 40rem; }
+  li { display: block; }
+  a:not(.btn) { display: flex; align-items: center; gap: .9rem; padding: .7rem .8rem; border-radius: 14px; font-size: .9rem; letter-spacing: 0; text-transform: none; color: $ink !important; text-align: left; transition: background .25s;
+    &::after { display: none; }
+    &:hover, &[aria-current="page"] { background: $bg; } }
+  .sub__ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: $blush; color: $accent; transition: background .25s, color .25s, transform .3s $ease; }
+  a:hover .sub__ico, a[aria-current="page"] .sub__ico { background: $ink; color: $white; transform: scale(1.06); }
+  .sub__txt { display: grid; gap: .1rem; min-width: 0;
+    strong { font-size: .92rem; font-weight: 600; line-height: 1.25; color: $ink; }
+    small { font-size: .78rem; line-height: 1.35; color: $ink-soft; } }
+  .sub__all { grid-column: 1 / -1; margin-top: .3rem; padding-top: .45rem; border-top: 1px solid $line;
+    a:not(.btn) { background: $bg; &:hover { background: $line; } } } }
+.has-sub:hover > .sub, .has-sub:focus-within > .sub, .has-sub.is-open > .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (max-width: 1100px) and (min-width: 821px) { .nav .sub--wide { width: 34rem; } .nav li.has-sub:first-child .sub { left: 0; transform: translate(0, 10px); } .has-sub:first-child:hover > .sub, .has-sub:first-child:focus-within > .sub, .has-sub:first-child.is-open > .sub { transform: none; } }
+@include md {
+  .nav { overflow-y: auto; justify-content: flex-start; padding-top: 2rem; }
+  .nav li.has-sub { flex-wrap: wrap; justify-content: center; color: $ink; }
+  .sub-toggle { width: 34px; height: 34px; }
+  .nav .sub, .nav .sub--wide { position: static; display: block; width: 100%; max-height: 0; overflow: hidden; padding: 0 .3rem; border: 0; border-radius: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; transition: max-height .4s $ease;
+    &::before { display: none; }
+    a:not(.btn) { padding: .55rem .6rem; font-family: $font-sans; }
+    .sub__ico { width: 38px; height: 38px; border-radius: 12px; }
+    .sub__txt small { display: none; }
+    .sub__txt strong { font-size: 1rem; font-weight: 500; }
+    .sub__all { margin-top: .2rem; } }
+  .has-sub:hover > .sub, .has-sub:focus-within > .sub, .has-sub.is-open > .sub { opacity: 1; visibility: visible; transform: none; }
+  .has-sub.is-open > .sub { max-height: 44rem; padding-bottom: .6rem; } }
+
+@include md { .nav > ul > li > a:not(.btn) { font-family: $font-serif; font-size: 1.7rem; letter-spacing: 0; text-transform: none; } }
+
+.cta { padding-bottom: clamp(3rem, 6vw, 5rem); }
+// ---------- Patička ----------
+.ft { background: $ink-deep; color: rgba($white, .78); padding: clamp(2.5rem, 5vw, 4rem) 0 1.2rem; font-size: .95rem;
+  a { color: inherit; transition: color .3s; &:hover { color: $white; } }
+  &__top { display: flex; align-items: center; justify-content: space-between; gap: 2rem 3rem; padding-bottom: clamp(1.6rem, 3vw, 2.4rem); border-bottom: 1px solid rgba($white, .14); }
+  &__brand { display: flex; align-items: center; gap: 1.1rem; }
+  &__logo img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba($white, .2); }
+  &__claim { margin: 0; font-family: $font-serif; font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.15; color: $white; em { color: $taupe-lt; } }
+  &__contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .7rem; }
+  &__pill { display: flex; align-items: center; gap: .85rem; padding: .6rem 1.2rem .6rem .6rem; border: 1px solid rgba($white, .2); border-radius: 999px; background: rgba($white, .06); color: $white;
+    transition: background .3s, border-color .3s, transform .3s $ease; &:hover { background: rgba($white, .14); border-color: rgba($white, .4); transform: translateY(-2px); }
+    small { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: $taupe-lt; }
+    strong { font-size: .98rem; font-weight: 600; line-height: 1.25; color: $white; } }
+  &__ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: $white; color: $ink; }
+  &__social { display: flex; gap: .5rem; margin-top: 1.1rem;
+    a { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba($white, .25); border-radius: 50%; color: $white; transition: background .3s, color .3s, transform .3s $ease; &:hover { background: $white; color: $ink; transform: translateY(-2px); } } }
+
+  &__links { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding: clamp(1.8rem, 3.5vw, 2.8rem) 0; border-bottom: 1px solid rgba($white, .14); }
+  &__group { display: block;
+    h3 { margin: 0 0 1rem; font-family: $font-sans; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: $taupe-lt; }
+    ul { display: block; }
+    li { margin-bottom: .55rem; line-height: 1.45; }
+    li a { position: relative; padding: .1rem 0; color: rgba($white, .88);
+      &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: $taupe-lt; transform: scaleX(0); transform-origin: left; transition: transform .3s $ease; }
+      &:hover::after { transform: scaleX(1); } } }
+
+  &__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; padding-top: 1.1rem; font-size: .82rem; color: rgba($white, .6); }
+  &__legal { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem;
+    a, button { padding: 0; border: 0; background: none; font: inherit; color: rgba($white, .75); cursor: pointer; transition: color .3s; &:hover { color: $white; } } }
+  &__top-link { display: inline-flex; align-items: center; gap: .5rem; svg { transform: rotate(-90deg); } } }
+
+@include lg { .ft__top { flex-direction: column; align-items: flex-start; } .ft__contact { justify-content: flex-start; } }
+@include sm {
+  .ft { padding-top: 2rem; }
+  .ft__logo img { width: 52px; height: 52px; }
+  .ft__brand { gap: .9rem; }
+  .ft__contact { width: 100%; flex-direction: column; align-items: stretch; }
+  .ft__pill { border-radius: 20px; padding-right: 1rem; }
+  .ft__contact { flex-direction: row; flex-wrap: wrap; } .ft__pill { flex: 1 1 100%; } .ft__social { order: 3; }
+  .ft__social { justify-content: flex-start; }
+  .ft__links { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.2rem 0; }
+  .ft__group:first-child { grid-column: 1 / -1; }
+  .ft__group:first-child ul { columns: 2; column-gap: 1rem; }
+  .ft__group h3 { margin-bottom: .6rem; }
+  .ft__group li { margin-bottom: .3rem; font-size: .9rem; }
+  .ft__pill small { display: none; }
+  .ft__bottom { flex-direction: column; align-items: flex-start; } }
+
+// ---------- Kontakt: info + mapa vlevo, formulář v kartě vpravo ----------
+.kt__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: stretch; }
+.kt__left { display: flex; flex-direction: column; gap: 1.6rem;
+  .map { flex: 1; width: 100%; height: auto; min-height: 300px; aspect-ratio: auto; border-radius: 24px; } }
+.kt__card { position: relative; padding: clamp(1.8rem, 3.5vw, 3rem); background: $white; border-radius: 32px; box-shadow: $shadow-md;
+  &::before { content: ""; position: absolute; left: clamp(1.8rem, 3.5vw, 3rem); right: clamp(1.8rem, 3.5vw, 3rem); top: 0; height: 4px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, $taupe, $ink-deep); }
+  .field input[type="text"], .field textarea { background-color: $bg; &:focus { background-color: $white; } }
+  textarea { min-height: 150px; } }
+.kt__cardhead { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.8rem;
+  h2 { margin: 0 0 .25rem; font-size: clamp(1.6rem, 2.6vw, 2.1rem); } p { margin: 0; font-size: .95rem; color: $ink-soft; } }
+.kt__ico--dark { flex: none; width: 56px; height: 56px; border: 0; background: $ink-deep; color: $white; }
+.kt__grid + .kt__book { margin-top: clamp(2rem, 4vw, 3.5rem); }
+@include md { .kt__grid { grid-template-columns: 1fr; } .kt__left .map { min-height: 260px; flex: none; } }
+@include sm { .kt__card { border-radius: 24px; padding: 1.6rem 1.2rem; } .kt__cardhead { flex-direction: column; align-items: flex-start; } }
+
+// ---------- Kontakt: dvojice karet (rezervace + sociální sítě) ----------
+.kt__duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 3vw, 2rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.kt__duo .kt__book { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; margin: 0; padding: clamp(1.8rem, 3.5vw, 2.8rem); border-radius: 28px; background: $ink-deep;
+  h2 { margin: .3rem 0 0; font-size: clamp(1.7rem, 2.8vw, 2.3rem); } p { margin: 0 0 .5rem; max-width: 26rem; } .btn { margin-top: auto; } }
+.kt__ico--light { width: 52px; height: 52px; border: 1px solid rgba($white, .3); background: rgba($white, .1); color: $white; }
+.kt__social { display: flex; flex-direction: column; gap: .9rem; padding: clamp(1.8rem, 3.5vw, 2.8rem); border: 1px solid $taupe-lt; border-radius: 28px; background: transparent;
+  h2 { margin: .3rem 0 0; font-size: clamp(1.7rem, 2.8vw, 2.3rem); } p { margin: 0 0 .6rem; color: $ink-soft; max-width: 26rem; }
+  ul { display: grid; gap: .7rem; margin-top: auto; }
+  a { display: flex; align-items: center; gap: 1rem; padding: .7rem 1.1rem .7rem .7rem; border: 1px solid $line; border-radius: 999px; background: $white; color: $ink; transition: border-color .3s, transform .3s $ease, box-shadow .3s;
+    > svg { margin-left: auto; transition: transform .3s $ease; }
+    &:hover { border-color: $taupe; transform: translateY(-2px); box-shadow: $shadow-sm; > svg { transform: translateX(4px); } } }
+  .kt__ico { flex: none; width: 46px; height: 46px; background: $ink-deep; border: 0; color: $white; } }
+.kt__handle { display: grid; line-height: 1.25; font-weight: 600; font-size: 1rem; small { font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: $taupe-dk; } }
+@include md { .kt__duo { grid-template-columns: 1fr; } }
+@include md { .kt__card { order: -1; } }
+
+// ---------- Kontakt: vzdušnější rozvržení, spodní blok bez karet ----------
+.kt { padding-top: clamp(3.5rem, 7vw, 6rem); padding-bottom: clamp(4.5rem, 9vw, 8rem); }
+.kt__grid { gap: clamp(2.5rem, 6vw, 6rem); }
+.kt__left { gap: clamp(2rem, 4vw, 3rem); }
+.kt__info > div { padding: 2rem 0; }
+
+.kt__duo { margin-top: clamp(3.5rem, 8vw, 6rem); gap: clamp(1.4rem, 3vw, 2.4rem); }
+
+.kt__info .kt__mail { font-family: $font-serif; font-size: clamp(1.25rem, 2vw, 1.6rem) !important; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.kt__card { align-self: start; height: fit-content; }
+
+// ---------- Sekce jako zaoblené karty na barevném podkladu ----------
+$gap: 8px;
+body { background: $taupe; padding: $gap; }
+main > section, main > header, .cta, .ft { margin-bottom: $gap; border-radius: 22px; }
+main > section:not([class*="section--"]), .cta { background: $bg; }
+.cta { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.ft { margin-bottom: 0; }
+@include sm { body { padding: 6px; } main > section, main > header, .cta, .ft { margin-bottom: 6px; border-radius: 16px; } }
+
+// Poslední světlá sekce a výzva k rezervaci splynou do jedné karty
+main:has(+ .cta) > section:last-child:not([class*="section--"]) { margin-bottom: -1px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 0; }
+main:has(+ .cta > .wrap):has(> section:last-child:not([class*="section--"])) + .cta { border-top-left-radius: 0; border-top-right-radius: 0; padding-top: clamp(2rem, 4vw, 3rem); }
+
+// Libre Caslon Text má jen řezy 400 a 700; nadpisy držíme v lehčím řezu
+h1, h2, h3, h4 { font-weight: 400; em { font-weight: 400; font-style: normal; } }
+
+// ---------- Recenze z Googlu ----------
+.stars { display: inline-flex; gap: 2px; vertical-align: middle; svg { fill: #F5B400; stroke: none; &.off { fill: $line; } } }
+.reviews { &__top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.6rem; }
+  &__badge { display: flex; align-items: center; gap: .9rem; strong { font-family: $font-serif; font-size: 2rem; line-height: 1; color: $ink; margin-right: .3rem; vertical-align: middle; } small { display: block; margin-top: .2rem; color: $taupe-dk; font-size: .85rem; } }
+  &__nav { display: flex; gap: .6rem; button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba($ink, .25); border-radius: 50%; background: $white; color: $ink; cursor: pointer; transition: background .25s, color .25s, border-color .25s;
+      &:first-child svg { transform: rotate(180deg); } &:hover:not(:disabled) { background: $ink; color: $white; border-color: $ink; } &:disabled { opacity: .35; cursor: default; } } }
+  &__track { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .4rem .2rem 1.2rem; margin: 0 -.2rem; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+  &__more { margin: 1.4rem 0 0; text-align: center; } }
+.review { flex: 0 0 calc((100% - 2.4rem) / 3); scroll-snap-align: start; margin: 0; padding: 1.6rem; background: $white; border-radius: $r-lg; box-shadow: $shadow-sm; display: flex; flex-direction: column; gap: .9rem;
+  &__head { display: flex; align-items: center; gap: .8rem; > div { flex: 1; min-width: 0; } strong { display: block; color: $ink; } small { color: $taupe-dk; font-size: .82rem; } }
+  &__avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: $ink-deep; color: $white; font-family: $font-serif; font-size: 1.1rem; }
+  blockquote { margin: 0; color: $ink-soft; line-height: 1.7; } }
+@media (max-width: 1000px) { .review { flex-basis: calc((100% - 1.2rem) / 2); } }
+@include sm { .review { flex-basis: 86%; } .reviews__nav { display: none; } }
+
+// Kontakt: telefon, e-mail i adresa stejně velké a stejné barvy
+.kt__info { .kt__phone, .kt__mail, address { font-family: $font-serif; font-size: clamp(1.25rem, 2vw, 1.6rem) !important; font-weight: 600; line-height: 1.3; color: $ink; } }
+
+// ---------- O mně: certifikáty ----------
+.cert { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.8rem, 4vw, 4rem); align-items: center; padding: clamp(1.8rem, 4vw, 3.4rem); background: $white; border-radius: $r-lg; box-shadow: $shadow-sm;
+  &__text p:not(.label) { max-width: 30rem; }
+  &__pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.4rem); align-items: start;
+    a { display: block; overflow: hidden; border-radius: 14px; background: $bg; border: 1px solid $line; box-shadow: $shadow-md; cursor: zoom-in; transition: transform .5s $ease, box-shadow .5s $ease; &:hover { transform: translateY(-5px); } &:nth-child(2) { margin-top: 1.6rem; } }
+    img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; } } }
+@include md { .cert { grid-template-columns: 1fr; } }
+@include sm { .cert__pics a:nth-child(2) { margin-top: 0; } }
+

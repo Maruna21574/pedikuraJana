@@ -1,0 +1,129 @@
+// ================= HERO (tmavý, fotka přes celou výšku) =================
+.hero { position: relative; background: $ink-deep; color: rgba($white, .78); overflow: hidden;
+  &__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); min-height: max(100svh, 720px); }
+  &__text { align-self: center; padding: calc(#{$header-h} + 3rem) clamp(1.5rem, 5vw, 5rem) 4rem max(#{$gutter}, calc((100vw - 1240px) / 2)); }
+  h1 { color: $white; font-size: clamp(3.2rem, 6.6vw, 6.6rem); line-height: .98; letter-spacing: -.02em; margin-bottom: 1.6rem; em { color: $taupe; } }
+  &__lead { max-width: 33rem; font-size: 1.15rem; color: rgba($white, .78); }
+  .label { color: $taupe; }
+  &__media { position: relative; min-height: 440px;
+    > .hero__main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+    &::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 12px; background: $taupe; }
+    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba($ink-deep, .35), transparent 30%); } }
+  &__seal { position: absolute; z-index: 2; left: -64px; bottom: 14%; width: 132px; height: 132px; border-radius: 50%; border: 7px solid $ink-deep; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+  &__card { position: absolute; z-index: 2; right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vw, 2.5rem); padding: 1.1rem 1.6rem; background: $white; border-radius: $r; box-shadow: $shadow-md;
+    small { display: block; font-size: .7rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: $taupe-dk; }
+    a { font-family: $font-serif; font-size: 1.7rem; font-weight: 600; line-height: 1.1; color: $ink; } }
+  .btn--solid { background: $white; color: $ink; &:hover { background: $taupe; color: $white; } }
+  .btn--outline { border-color: rgba($white, .55); color: $white; &:hover { background: $white; color: $ink; } }
+}
+@include md {
+  .hero__grid { grid-template-columns: 1fr; min-height: 0; }
+  .hero__text { padding: calc(#{$header-h} + 2rem) $gutter 2.5rem; }
+  .hero__media { min-height: 0; aspect-ratio: 4 / 3.4; &::before { width: 100%; height: 8px; bottom: auto; } }
+  .hero__seal { left: auto; right: 1rem; top: -50px; bottom: auto; width: 100px; height: 100px; }
+  .hero__card { left: 1rem; right: auto; padding: .8rem 1.1rem; a { font-size: 1.3rem; } }
+}
+
+// ================= PÁS DŮVĚRY (taupe) =================
+.band { background: $taupe; color: $ink;
+  &__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  &__item { padding: clamp(1.8rem, 3.5vw, 2.8rem) clamp(1rem, 3vw, 2.5rem); & + & { border-left: 1px solid rgba($ink, .22); } &:first-child { padding-left: 0; }
+    h3 { margin: 0 0 .2rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); color: $ink; } p { margin: 0; font-size: .95rem; color: rgba($ink, .8); } }
+}
+@include md { .band__grid { grid-template-columns: 1fr; } .band__item { padding-left: 0; & + & { border-left: 0; border-top: 1px solid rgba($ink, .22); } } }
+
+// ================= KARTY SLUŽEB =================
+.section--sand { background: $line; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.card { position: relative; display: flex; flex-direction: column; overflow: hidden; background: $white; border-radius: 24px; box-shadow: $shadow-sm; transition: transform .5s $ease, box-shadow .5s $ease;
+  &:hover { transform: translateY(-8px); box-shadow: $shadow-md; .card__media img { transform: scale(1.07); } .card__arrow { background: $ink; color: $white; transform: rotate(-45deg); } }
+  &__media { position: relative; aspect-ratio: 4 / 3.2; overflow: hidden; background: $line; img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s $ease; }
+    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba($ink-deep, .45), transparent 45%); } }
+  &__badge { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; padding: .35rem .95rem; border-radius: 999px; background: $white; font-family: $font-serif; font-size: 1.15rem; font-weight: 600; color: $ink; }
+  &__num { position: absolute; z-index: 1; right: 1.1rem; top: .9rem; font-family: $font-serif; font-style: italic; font-size: 1.5rem; color: $white; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+  &__body { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.6rem 1.7rem; }
+  h3 { margin-bottom: .35rem; font-size: 1.75rem; line-height: 1.08; }
+  p { margin: 0; font-size: .96rem; line-height: 1.5; }
+  &__arrow { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: $taupe; color: $white; transition: all .4s $ease; }
+}
+.cards > .card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; flex-direction: row; .card__media { flex: 0 0 48%; aspect-ratio: auto; min-height: 280px; } .card__body { align-items: center; padding: 2.5rem; } h3 { font-size: 2.4rem; } }
+@include md { .cards { grid-template-columns: repeat(2, 1fr); } .cards > .card:last-child:nth-child(3n + 1) { grid-column: auto; flex-direction: column; .card__media { flex: none; aspect-ratio: 4 / 3.2; min-height: 0; } .card__body { align-items: flex-end; padding: 1.5rem 1.6rem 1.7rem; } h3 { font-size: 1.75rem; } } }
+@include sm { .cards { grid-template-columns: 1fr; } }
+
+// ================= O SALONU =================
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center;
+  &__media { position: relative;
+    &::before { content: ""; position: absolute; z-index: 0; left: -1.6rem; top: 1.6rem; right: 1.6rem; bottom: -1.6rem; background: $taupe; border-radius: $r-lg; }
+    > img { position: relative; z-index: 1; width: 100%; aspect-ratio: 5 / 5.2; object-fit: cover; border-radius: $r-lg; }
+    .inset { position: absolute; z-index: 2; right: -1.8rem; bottom: -3rem; width: 40%; aspect-ratio: 1; object-fit: cover; border-radius: $r; border: 7px solid $bg; box-shadow: $shadow-md; } }
+  &--rev > :first-child { order: 2; }
+  p:not(.label) { max-width: 34rem; }
+}
+@include md { .split { grid-template-columns: 1fr; &--rev > :first-child { order: 0; } &__media { margin-left: 1.6rem; } &__media .inset { right: .5rem; } } }
+.ticks { margin: 1.6rem 0;
+  li { position: relative; padding: .45rem 0 .45rem 2.3rem; color: $ink;
+    &::before { content: ""; position: absolute; left: 0; top: .72rem; width: 22px; height: 22px; border-radius: 50%; background: $taupe; }
+    &::after { content: ""; position: absolute; left: 8px; top: .92rem; width: 5px; height: 10px; border: solid $white; border-width: 0 2px 2px 0; transform: rotate(45deg); } } }
+
+// ================= GALERIE – BENTO NA ÚVODU =================
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 19vw, 260px); gap: 1rem;
+  a { position: relative; display: block; overflow: hidden; border-radius: 20px; background: $line;
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s $ease; }
+    &::after { content: attr(data-cap); position: absolute; inset: auto 0 0; padding: 2.5rem 1.1rem .9rem; background: linear-gradient(transparent, rgba(0,0,0,.7)); color: $white; font-size: .85rem; opacity: 0; transition: opacity .4s; }
+    &:hover img { transform: scale(1.07); } &:hover::after { opacity: 1; }
+    &:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    &:nth-child(4) { grid-column: span 2; }
+    &:nth-child(7) { grid-column: span 2; } }
+}
+@include md { .bento { grid-template-columns: repeat(2, 1fr); a:nth-child(n) { grid-column: auto; grid-row: auto; } a:nth-child(1) { grid-column: span 2; } } }
+
+// ================= PROMĚNY =================
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+@include md { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@include sm { .grid-3 { grid-template-columns: 1fr; } }
+
+// ================= JAK PRACUJI (tmavý pás přes celou šířku) =================
+.section--dark { background: $ink-deep; color: rgba($white, .72); h2, h3 { color: $white; } h2 em { color: $taupe; } .label { color: $taupe; } }
+.process {
+  &__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .video__frame { border-radius: $r-lg; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .video figcaption { color: rgba($white, .55); }
+  ol { margin: 2rem 0; counter-reset: p; }
+  li { position: relative; padding: 1.1rem 0 1.1rem 3.6rem; border-top: 1px solid rgba($white, .14); counter-increment: p;
+    &::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 1.05rem; font-family: $font-serif; font-style: italic; font-size: 1.5rem; color: $taupe; }
+    strong { display: block; color: $white; font-family: $font-serif; font-size: 1.5rem; font-weight: 500; } span { font-size: .96rem; } }
+}
+@include md { .process__grid { grid-template-columns: 1fr; } .process .video { max-width: 340px; } }
+
+// ================= CENÍK + POUKAZ NÁHLED =================
+.duo { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.6rem; align-items: stretch; }
+@include md { .duo { grid-template-columns: 1fr; } }
+.panel { padding: clamp(1.8rem, 4vw, 3.2rem); background: $white; border-radius: $r-lg; box-shadow: $shadow-sm; }
+.gift { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.8rem, 4vw, 3.2rem); border-radius: $r-lg; background: $ink; color: rgba($white, .78); overflow: hidden;
+  &::after { content: ""; position: absolute; right: -90px; bottom: -90px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba($taupe, .5); box-shadow: 0 0 0 40px rgba($taupe, .08); }
+  h2 { color: $white; em { color: $taupe; } } .label { color: $taupe; } p { max-width: 24rem; }
+  .btn { align-self: flex-start; position: relative; z-index: 1; } }
+
+// ================= CTA + PATIČKA =================
+.cta { padding: clamp(4rem, 8vw, 7rem) 0; background: $bg;
+  &__box { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(2.2rem, 5vw, 4.5rem); background: $taupe; border-radius: $r-lg; color: $ink; overflow: hidden;
+    &::before { content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba($ink, .25); box-shadow: 0 0 0 36px rgba($white, .08); }
+    h2 { color: $ink; margin-bottom: .3em; font-size: clamp(2.2rem, 4.4vw, 3.8rem); } p { margin: 0; color: rgba($ink, .8); } .label { color: $ink; } }
+  &__actions { position: relative; display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn--light { background: $ink; color: $white; } .btn--ghost { border-color: $ink; color: $ink; &:hover { background: $ink; color: $white; } }
+}
+@include md { .cta__box { flex-direction: column; align-items: flex-start; } }
+
+.foot { background: $ink-deep; color: rgba($white, .6); font-size: .95rem;
+  &__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 2.5rem; padding: 4.5rem 0 3rem; }
+  &__brand img { width: 84px; height: 84px; margin-bottom: 1.1rem; border-radius: 50%; }
+  &__brand p { max-width: 19rem; }
+  h3 { margin-bottom: 1rem; font-family: $font-sans; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: $taupe; }
+  li { margin-bottom: .5rem; line-height: 1.5; }
+  a { transition: color .3s; &:hover { color: $white; } }
+  address a { color: $white; font-size: 1.15rem; }
+  &__bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.4rem 0; border-top: 1px solid rgba($white, .1); font-size: .85rem; }
+}
+.social { display: flex; gap: .7rem; margin-top: 1.1rem; a { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba($white, .25); border-radius: 50%; color: $white; &:hover { background: $white; color: $ink; } } }
+@include md { .foot__grid { grid-template-columns: 1fr 1fr; } }
+@include sm { .foot__grid { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; } }
