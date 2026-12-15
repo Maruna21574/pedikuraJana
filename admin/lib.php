@@ -80,6 +80,7 @@ function uploaded(string $field): array
 /** Uloží fotku (překóduje ji na JPG, otočí podle EXIF, vytvoří zmenšeninu). Vrátí cestu v assets/img. */
 function save_photo(array $file): string
 {
+    @ini_set('memory_limit', '512M'); // fotka z telefonu má po rozbalení i přes 200 MB
     $raw = is_uploaded_file($file['tmp']) ? (string) file_get_contents($file['tmp']) : '';
     $im  = $raw !== '' ? @imagecreatefromstring($raw) : false;
     if (!$im) throw new RuntimeException('Soubor „' . $file['name'] . '“ není fotka ve formátu JPG, PNG nebo WebP.');

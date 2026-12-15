@@ -30,6 +30,40 @@
     });
   }
 
+  // fotky z telefonu se zmenší už před odesláním (rychlejší nahrání, žádné limity serveru)
+  const shrink = async (f) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return f;
+    try {
+      const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      const s = 2000 / Math.max(bmp.width, bmp.height);
+      if (s >= 1) { bmp.close(); return f; }
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * s);
+      c.height = Math.round(bmp.height * s);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, c.width, c.height);
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      bmp.close();
+      const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.88));
+      return blob ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
+    } catch { return f; }
+  };
+  document.addEventListener('change', async (e) => {
+    const input = e.target;
+    if (!input.matches?.('input[type=file][accept^="image/"]') || !input.files.length) return;
+    const buttons = [...input.form.querySelectorAll('.save button, button:not([type=button])')];
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      const dt = new DataTransfer();
+      for (const f of input.files) dt.items.add(await shrink(f));
+      input.files = dt.files;
+    } finally {
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  });
+
   // nové video: úvodní obrázek vytvoří prohlížeč z videa
   const file = document.querySelector('[data-video-file]');
   const poster = document.querySelector('[data-video-poster]');

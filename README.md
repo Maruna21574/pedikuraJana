@@ -9,11 +9,11 @@ PHP 8.1+ s rozšířeními `pdo_sqlite`, `gd`, `mbstring`, `curl`, `fileinfo`; A
 ## Nasazení
 1. Nahrajte přes FTP do kořene webu: `*.php`, `.htaccess`, `admin/`, `assets/` (bez `assets/scss/`), `inc/`, `data/`.
    **Nenahrávejte**: `img/`, `node_modules/`, `package*.json`, `README.md`.
-2. Ve složce `data/` musí být `.htaccess` a `admin.json` (přístup do adminu). Oba soubory jsou skryté před webem;
-   `admin.json` **není v gitu** (repozitář je veřejný), nahraje se jen přes FTP z počítače.
+2. Ve složce `data/` musí být `.htaccess`, `admin.json` (přístup do adminu) a `private.json` (heslo k e-mailové schránce).
+   `admin.json` a `private.json` **nejsou v gitu** (repozitář je veřejný), nahrají se jen přes FTP z počítače.
 3. Zapisovatelné musí být: `data/`, `assets/img/uploads/`, `assets/img/thumbs/`, `assets/video/uploads/`.
 4. Otevřete `https://pedikurajana.com/admin/` a:
-   - **E-maily**: vyplňte SMTP ke schránce info@pedikurajana.com a pošlete zkušební e-mail,
+   - **E-maily**: zkontrolujte schránku rezervacie@pedikurajana.com a pošlete zkušební e-mail,
    - **Otevírací doba**: nastavte skutečné hodiny,
    - **Ceník**: zkontrolujte délku jednotlivých služeb v minutách,
    - **Dárkové poukazy → Nastavení**: doplňte údaje k platbě a platnost.

@@ -132,9 +132,23 @@ if (!isset($filters[$f])) $f = 'budouci';
     'zrusene' => ["status = 'zruseno'", [], 'DESC'],
     default   => ["status != 'zruseno' AND day >= ?", [date('Y-m-d')], 'ASC'],
 };
-$q = db()->prepare("SELECT * FROM bookings WHERE $where ORDER BY day $order, start_min $order LIMIT 300");
-$q->execute($args);
-$list = $q->fetchAll();
+$hledat = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 100) : '';
+if ($hledat !== '') {
+    // hledá se v PHP, protože LIKE v SQLite nerozlišuje malá a velká písmena jen bez diakritiky
+    $f = '';
+    $plain  = static fn (string $v): string => strtr(mb_strtolower($v), array_combine(mb_str_split('áäčďéěíĺľňóôöřŕšťúůüýž'), mb_str_split('aacdeeillnooorrstuuuyz')));
+    $needle = $plain($hledat);
+    $digits = preg_match('/^[+\d\s]+$/', $hledat) ? preg_replace('/\D/', '', $hledat) : '';
+    $list = array_slice(array_values(array_filter(
+        db()->query("SELECT * FROM bookings ORDER BY day DESC, start_min DESC")->fetchAll(),
+        static fn ($r) => str_contains($plain($r['name'] . ' ' . $r['email']), $needle)
+            || ($digits !== '' && str_contains(preg_replace('/\D/', '', $r['phone']), $digits))
+    )), 0, 300);
+} else {
+    $q = db()->prepare("SELECT * FROM bookings WHERE $where ORDER BY day $order, start_min $order LIMIT 300");
+    $q->execute($args);
+    $list = $q->fetchAll();
+}
 $btn = static function (array $r, string $stav, string $label, string $cls = '', string $confirm = ''): string {
     return '<form method="post" action="?p=rezervace&amp;id=' . (int) $r['id'] . '">' . csrf() . '<input type="hidden" name="akce" value="stav"><input type="hidden" name="stav" value="' . $stav . '"><button class="b b--sm ' . $cls . '"' . ($confirm ? ' data-confirm="' . e($confirm) . '"' : '') . '>' . e($label) . '</button></form>';
 };
@@ -142,7 +156,12 @@ $btn = static function (array $r, string $stav, string $label, string $cls = '',
 <div class="tabs">
     <?php foreach ($filters as $k => $label): ?><a href="?p=rezervace&amp;f=<?= $k ?>"<?= $k === $f ? ' class="on"' : '' ?>><?= e($label) ?></a><?php endforeach; ?>
 </div>
-<?php if (!$list): ?><div class="card"><p class="muted">Tady zatím nic není.</p></div><?php endif; ?>
+<form class="search" method="get" role="search">
+    <input type="hidden" name="p" value="rezervace">
+    <input type="search" name="q" value="<?= e($hledat) ?>" placeholder="Najít klientku: jméno, telefon nebo e-mail" aria-label="Najít klientku">
+    <button class="b">Hledat</button>
+</form>
+<?php if (!$list): ?><div class="card"><p class="muted"><?= $hledat !== '' ? 'Nikoho takového jsem v rezervacích nenašla.' : 'Tady zatím nic není.' ?></p></div><?php endif; ?>
 <?php $last = ''; foreach ($list as $r): $names = json_decode($r['services'], true) ?: []; ?>
     <?php if ($r['day'] !== $last): $last = $r['day']; ?><h3 class="dayhead"><?= e(booking_date_label($last)) ?></h3><?php endif; ?>
     <div class="bk bk--<?= e($r['status']) ?>">

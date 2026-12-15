@@ -64,7 +64,7 @@ page_head('Dárkové poukazy', t('voucher.title'), t('voucher.lead'));
                                 <strong data-v-out="amount"><?= e(voucher_money((int) $vs['default'])) ?></strong>
                                 <em data-v-out="to">Pro koho: doplníte vedle</em>
                             </div>
-                            <small>Přístrojová pedikúra · Litvínov · Náměstí Míru 336</small>
+                            <small>Přístrojová pedikúra · Litvínov · <?= e(ADDRESS_1) ?></small>
                         </div>
                         <div class="vface vface--back">
                             <small class="vface__kicker">Věnování</small>

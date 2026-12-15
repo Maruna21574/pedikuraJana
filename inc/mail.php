@@ -33,7 +33,7 @@ const MAIL_TEMPLATES = [
 function mail_settings(): array
 {
     return array_replace([
-        'notify_to' => EMAIL, 'from' => EMAIL, 'host' => '', 'port' => 465, 'user' => '', 'pass' => '',
+        'notify_to' => 'rezervacie@pedikurajana.com', 'from' => 'rezervacie@pedikurajana.com', 'host' => '', 'port' => 465, 'user' => '', 'pass' => '',
     ], (array) (private_get()['mail'] ?? []));
 }
 
