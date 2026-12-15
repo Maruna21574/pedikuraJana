@@ -33,7 +33,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $render = static function (string $i, array $it, int $sort) use ($services): void { ?>
-    <div class="card">
+    <details class="item<?= $i === 'new' ? ' item--new' : '' ?>">
+        <summary>
+            <?php if ($i === 'new'): ?><span class="item__name">+ Přidat novou položku</span>
+            <?php else: ?>
+                <span class="item__name"><?= e($it['name']) ?><?php if (!$it['list']): ?><i>není v ceníku</i><?php endif; ?><?php if (!$it['book']): ?><i>není v rezervaci</i><?php endif; ?></span>
+                <span class="item__min"><?= (int) $it['minutes'] ?> min</span>
+                <span class="item__price"><?= e($it['price'] ? ($it['from'] ? 'od ' : '') . czk((int) $it['price']) : 'dle domluvy') ?></span>
+                <span class="item__edit">Upravit</span>
+            <?php endif; ?>
+        </summary>
+        <div class="item__body">
         <input type="hidden" name="it[<?= $i ?>][id]" value="<?= e($it['id']) ?>">
         <div class="price-row">
             <div class="f name"><label>Název</label><input name="it[<?= $i ?>][name]" value="<?= e($it['name']) ?>"></div>
@@ -60,14 +70,14 @@ $render = static function (string $i, array $it, int $sort) use ($services): voi
             </div>
             <label class="ck"><input type="checkbox" name="it[<?= $i ?>][smazat]" value="1"><span>Smazat tuto položku (po uložení)</span></label>
         </details>
-    </div>
+        </div>
+    </details>
 <?php };
 ?>
 <form method="post">
     <?= csrf() ?>
-    <p class="muted">Ceník se propisuje na stránku Ceník, ke službám i do online rezervace. Cena 0 = „dle domluvy“. „Minut“ určuje, kolik času služba zabere v kalendáři.</p>
+    <p class="note">Klikněte na položku, přepište co potřebujete a dole dejte <b>Uložit ceník</b>. Cena 0 = „dle domluvy“. „Minut“ je čas, který služba zabere v kalendáři.</p>
     <?php foreach (array_values($price_items) as $n => $it) $render((string) $n, $it, ($n + 1) * 10); ?>
-    <h2>Přidat novou položku</h2>
     <?php $render('new', ['id' => '', 'group' => 'main', 'name' => '', 'note' => '', 'price' => 0, 'from' => false, 'minutes' => 30, 'service' => '', 'list' => true, 'book' => true], (count($price_items) + 1) * 10); ?>
     <div class="save"><button class="b b--main">Uložit ceník</button></div>
 </form>

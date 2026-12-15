@@ -1,11 +1,15 @@
 (() => {
   'use strict';
   const side = document.querySelector('[data-side]');
-  const menu = document.querySelector('[data-menu]');
-  menu?.addEventListener('click', (e) => {
+  document.querySelectorAll('[data-menu]').forEach((menu) => menu.addEventListener('click', (e) => {
     e.stopPropagation();
     menu.setAttribute('aria-expanded', String(side.classList.toggle('open')));
-  });
+  }));
+
+  // když je v zavřené položce neplatné pole, položku otevřít, ať je chyba vidět
+  document.addEventListener('invalid', (e) => {
+    for (let d = e.target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  }, true);
   document.addEventListener('click', (e) => {
     if (side?.classList.contains('open') && !side.contains(e.target)) side.classList.remove('open');
   });

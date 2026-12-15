@@ -25,6 +25,20 @@ $mail = mail_settings();
     <div class="flash flash--bad">Zkontrolujte si otevírací dobu. Zatím je nastavené pondělí až pátek 9:00–17:00 a podle toho web nabízí termíny. <a href="?p=doba">Nastavit otevírací dobu</a></div>
 <?php endif; ?>
 
+<h2 class="sect">Co chcete udělat?</h2>
+<div class="tiles">
+    <?php foreach ([
+        ['p=rezervace&nova=1', 'Objednat klientku', 'Volala vám nebo přišla osobně'],
+        ['p=doba', 'Nastavit dovolenou', 'Zavřít dny nebo změnit hodiny'],
+        ['p=cenik', 'Změnit cenu', 'Ceny a délky služeb'],
+        ['p=galerie&nova=1', 'Přidat fotky', 'Před a po, salon, videa'],
+        ['p=poukazy', 'Poukazy', 'Zaplacené a uplatněné'],
+        ['p=texty', 'Upravit texty na webu', 'Nadpisy, texty, velké fotky'],
+    ] as [$href, $title, $desc]): ?>
+        <a class="tile" href="?<?= e($href) ?>"><strong><?= e($title) ?></strong><small><?= e($desc) ?></small></a>
+    <?php endforeach; ?>
+</div>
+
 <div class="card">
     <h2>Nejbližší termíny</h2>
     <?php if (!$next): ?><p class="muted">Zatím nemáte žádné objednané termíny.</p><?php endif; ?>

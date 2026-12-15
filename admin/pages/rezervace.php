@@ -86,29 +86,38 @@ if ($b || isset($_GET['nova'])) {
     <form method="post" data-booking-form>
         <?= csrf() ?><input type="hidden" name="akce" value="ulozit">
         <div class="card">
-            <h2><?= $b ? 'Upravit rezervaci' : 'Objednat klientku (telefonicky, osobně…)' ?></h2>
+            <h2><i class="num">1</i>Klientka</h2>
             <?php if (!$b): ?>
                 <label class="ck"><input type="checkbox" name="druh" value="blokace"<?= $block ? ' checked' : '' ?>><span>Není to klientka, jen si chci zablokovat čas (lékař, oběd, osobní věci)</span></label>
             <?php elseif ($block): ?><input type="hidden" name="druh" value="blokace"><?php endif; ?>
-            <div class="f"><label>Služby (můžete naklikat více)</label>
-                <div>
+            <div class="f"><label>Jméno klientky</label><input name="jmeno" value="<?= e($v['name']) ?>"></div>
+            <div class="grid2">
+                <div class="f"><label>Telefon</label><input type="tel" name="telefon" value="<?= e($v['phone']) ?>"></div>
+                <div class="f"><label>E-mail</label><input type="email" name="email" value="<?= e($v['email']) ?>"></div>
+            </div>
+        </div>
+        <div class="card">
+            <h2><i class="num">2</i>Služby</h2>
+            <div class="f"><label>Můžete naklikat víc, délka a cena se spočítají samy</label>
+                <div class="ckgrid">
                 <?php foreach ($items as $sid => $it): ?>
                     <label class="ck"><input type="checkbox" name="sluzby[]" value="<?= e($sid) ?>" data-min="<?= (int) $it['minutes'] ?>" data-price="<?= (int) $it['price'] ?>"<?= in_array($it['name'], $names, true) ? ' checked' : '' ?>><span><?= e($it['name']) ?></span><small><?= (int) $it['minutes'] ?> min · <?= e(price_label($it)) ?></small></label>
                 <?php endforeach; ?>
                 </div>
             </div>
             <div class="f"><label>Něco jiného</label><input name="jina" value="<?= e($other) ?>"></div>
+        </div>
+        <div class="card">
+            <h2><i class="num">3</i>Termín</h2>
             <div class="grid2">
                 <div class="f"><label>Den</label><input type="date" name="den" value="<?= e($v['day']) ?>" required></div>
                 <div class="f"><label>Čas</label><input type="time" name="cas" value="<?= $v['start_min'] !== null ? min_to_hm((int) $v['start_min']) : '' ?>" required></div>
                 <div class="f"><label>Délka (minuty)</label><input type="number" name="duration" min="5" max="1440" value="<?= (int) $v['duration'] ?>" required></div>
                 <div class="f"><label>Cena (Kč)</label><input type="number" name="price" min="0" value="<?= (int) $v['price'] ?>"></div>
             </div>
-            <div class="f"><label>Jméno klientky</label><input name="jmeno" value="<?= e($v['name']) ?>"></div>
-            <div class="grid2">
-                <div class="f"><label>Telefon</label><input type="tel" name="telefon" value="<?= e($v['phone']) ?>"></div>
-                <div class="f"><label>E-mail</label><input type="email" name="email" value="<?= e($v['email']) ?>"></div>
-            </div>
+        </div>
+        <div class="card">
+            <h2><i class="num">4</i>Poznámky a uložení</h2>
             <div class="f"><label>Poznámka od klientky</label><textarea name="poznamka"><?= e($v['note']) ?></textarea></div>
             <div class="f"><label>Moje poznámka (klientka ji nevidí)</label><textarea name="admin_note"><?= e($v['admin_note']) ?></textarea></div>
             <label class="ck"><input type="checkbox" name="poslat" value="1"<?= $b ? '' : ' checked' ?>><span><?= $b ? 'Poslat klientce e-mail o změně termínu' : 'Poslat klientce e-mail s potvrzením (pokud je vyplněný e-mail)' ?></span></label>
