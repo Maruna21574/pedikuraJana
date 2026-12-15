@@ -27,6 +27,7 @@ $serviceLinks['cenik'] = ['Kompletní ceník', 'cenik', 'tag', 'Přehledné ceny
 
 $menu = [
     'sluzby'  => ['Služby', 'sluzby', $serviceLinks],
+    'cenik'   => ['Ceník', 'cenik', []],
     'galerie' => ['Galerie', 'galerie', ['galerie' => ['Fotogalerie a videa', 'galerie', 'image', 'Salon, ošetření i přípravky.'], 'promeny' => ['Proměny před a po', 'promeny', 'compare', 'Posuvníkem porovnejte výsledky.']]],
     'poukazy' => ['Poukazy', 'darkove-poukazy', []],
     'o-mne'   => ['O mně', 'o-mne', []],
@@ -104,7 +105,7 @@ $schema = [
         <nav class="nav" id="nav" aria-label="Hlavní navigace">
             <ul>
                 <?php foreach ($menu as $key => [$label, $href, $children]):
-                    $current = $nav === $key || ($children && in_array($nav, ['cenik', 'promeny'], true) && isset($children[$nav])); ?>
+                    $current = $nav === $key || ($children && in_array($nav, ['promeny'], true) && isset($children[$nav])); ?>
                     <?php if ($children): ?>
                         <li class="has-sub">
                             <a href="<?= e(url($href)) ?>"<?= $current ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>

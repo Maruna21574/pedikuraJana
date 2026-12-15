@@ -130,6 +130,12 @@ $groups = ['main' => 'Pedikúra a gel lak', 'special' => 'Specializovaná ošet�
                 <?php if (!empty($errors['obecna'])): ?><p class="form-alert" role="alert"><?= e($errors['obecna']) ?></p><?php endif; ?>
                 <noscript><p class="form-alert">Pro online výběr termínu je potřeba zapnutý JavaScript. Objednat se můžete na <?= e(PHONE) ?>.</p></noscript>
 
+                <ol class="rz-prog" data-rz-prog hidden>
+                    <?php foreach (['Služby', 'Termín', 'Vaše údaje'] as $n => $label): ?>
+                        <li><button type="button"><i><?= $n + 1 ?></i><span><?= $label ?></span></button></li>
+                    <?php endforeach; ?>
+                </ol>
+
                 <fieldset class="rz-step<?= $has('sluzby') ?>">
                     <legend><i>1</i>Co pro vás mohu udělat?</legend>
                     <p class="rz-hint">Můžete naklikat i více služeb najednou, například pedikúru a ošetření kuřího oka. Čas se sečte sám.</p>
@@ -211,6 +217,16 @@ $groups = ['main' => 'Pedikúra a gel lak', 'special' => 'Specializovaná ošet�
                         <?= $err('souhlas') ?>
                     </div>
                 </fieldset>
+
+                <div class="rz-nav" data-rz-nav hidden>
+                    <p class="rz-nav__msg" data-rz-msg role="alert" hidden></p>
+                    <p class="rz-nav__sum" data-rz-mini></p>
+                    <div class="rz-nav__btns">
+                        <button type="button" class="btn btn--outline" data-rz-back><span>Zpět</span></button>
+                        <button type="button" class="btn btn--solid" data-rz-fwd><span>Pokračovat</span><?= icon('arrow', 18) ?></button>
+                        <button type="submit" class="btn btn--solid" data-rz-send><span>Rezervovat termín</span><?= icon('arrow', 18) ?></button>
+                    </div>
+                </div>
             </div>
 
             <aside class="rz__side">

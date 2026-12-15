@@ -83,6 +83,13 @@
     </div>
 </footer>
 
+<?php if (!in_array($page['path'] ?? '', ['rezervace', 'poukaz', 'moje-rezervace'], true)): ?>
+<div class="mbar">
+    <a class="mbar__call" href="tel:<?= e(PHONE_LINK) ?>"><?= icon('phone', 20) ?><span>Zavolat</span></a>
+    <a class="mbar__book" href="<?= e(url('rezervace')) ?>"><span>Rezervovat termín</span><?= icon('arrow', 18) ?></a>
+</div>
+<?php endif; ?>
+
 <?php require __DIR__ . '/cookies.php'; ?>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Zvětšená fotografie">

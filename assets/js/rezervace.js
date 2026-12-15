@@ -38,7 +38,59 @@
     const from = sel.some((c) => c.dataset.from === '1');
     $('[data-rz-price]').textContent = !sel.length ? '–' : price ? `${from ? 'od ' : ''}${price.toLocaleString('cs-CZ')} Kč` : 'dle domluvy';
     $('[data-rz-term]').textContent = day.value && time.value ? `${label(day.value)} v ${time.value}` : '–';
+    $('[data-rz-mini]').textContent = !sel.length ? '' : [
+      duration(minutes()), $('[data-rz-price]').textContent,
+      day.value && time.value ? $('[data-rz-term]').textContent : '',
+    ].filter(Boolean).join(' · ');
+    $('[data-rz-msg]').hidden = true;
+    paintProgress();
   }
+
+  /* ---------- kroky: Služby → Termín → Údaje ---------- */
+  const steps = [...form.querySelectorAll('.rz-step')];
+  const dots = [...form.querySelectorAll('[data-rz-prog] button')];
+  let step = 0;
+  // co chybí, aby se dalo jít za daný krok (prázdný text = nic)
+  const missing = (i) => {
+    if (i === 0 && !chosen().length) return 'Vyberte prosím alespoň jednu službu.';
+    if (i === 1 && !(day.value && time.value)) return day.value ? 'Vyberte prosím ještě čas.' : 'Vyberte prosím den a čas.';
+    return '';
+  };
+  const reachable = (i) => [...Array(i).keys()].every((n) => !missing(n));
+  function paintProgress() {
+    dots.forEach((d, i) => {
+      d.parentElement.classList.toggle('is-now', i === step);
+      d.parentElement.classList.toggle('is-done', i < step);
+      d.disabled = i > step && !reachable(i);
+      if (i === step) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    });
+  }
+  function go(i, scroll = true) {
+    step = i;
+    steps.forEach((s, n) => { s.hidden = n !== i; });
+    form.dataset.step = String(i + 1);
+    $('[data-rz-back]').hidden = i === 0;
+    $('[data-rz-fwd]').hidden = i === steps.length - 1;
+    $('[data-rz-send]').hidden = i !== steps.length - 1;
+    $('[data-rz-msg]').hidden = true;
+    paintProgress();
+    if (scroll) {
+      const top = form.getBoundingClientRect().top + window.scrollY - 120;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+  const forward = () => {
+    const why = missing(step);
+    if (why) {
+      const m = $('[data-rz-msg]');
+      m.textContent = why; m.hidden = false;
+      return;
+    }
+    go(step + 1);
+  };
+  $('[data-rz-fwd]').addEventListener('click', forward);
+  $('[data-rz-back]').addEventListener('click', () => go(step - 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
 
   function renderTimes() {
     const box = $('[data-rz-times]');
@@ -113,13 +165,21 @@
   $('[data-rz-prev]').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); autoSkip = false; load(); });
   $('[data-rz-next]').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); autoSkip = false; load(); });
 
-  form.addEventListener('submit', () => {
-    const b = form.querySelector('button[type="submit"]');
-    setTimeout(() => { b.disabled = true; }, 0);
+  const sends = [...form.querySelectorAll('button[type="submit"]')];
+  form.addEventListener('submit', (e) => {
+    // Enter v dřívějším kroku nemá odeslat nedokončený formulář
+    if (step < steps.length - 1) { e.preventDefault(); forward(); return; }
+    setTimeout(() => sends.forEach((b) => { b.disabled = true; }), 0);
   });
-  window.addEventListener('pageshow', () => { form.querySelector('button[type="submit"]').disabled = false; });
+  window.addEventListener('pageshow', () => sends.forEach((b) => { b.disabled = false; }));
 
-  form.querySelector('.form-alert, .has-error')?.scrollIntoView({ block: 'center' });
+  form.classList.add('rz--wizard');
+  $('[data-rz-prog]').hidden = false;
+  $('[data-rz-nav]').hidden = false;
+  // po chybě ze serveru otevřít krok, kterého se týká
+  const bad = steps.findIndex((s) => s.classList.contains('has-error') || s.querySelector('.has-error, .field__err'));
+  go(bad >= 0 ? bad : (day.value && time.value && chosen().length ? steps.length - 1 : 0), false);
+  form.querySelector('.form-alert, .rz-step:not([hidden]) .has-error')?.scrollIntoView({ block: 'center' });
   summary();
   load();
 })();

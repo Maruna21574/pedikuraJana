@@ -106,6 +106,31 @@
     set(range.value);
   });
 
+  // posuvník se při prvním zobrazení sám pohne, aby bylo jasné, že se s ním dá hýbat
+  if (!calm && 'IntersectionObserver' in window) {
+    const peek = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      peek.unobserve(en.target);
+      const stage = $('.compare__stage', en.target);
+      const range = $('.compare__range', en.target);
+      const from = +range.value;
+      let touched = false, t0 = null;
+      range.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+      range.addEventListener('keydown', () => { touched = true; }, { once: true });
+      const frame = (t) => {
+        if (touched) return;
+        t0 ??= t + 500;
+        const k = Math.min(1, Math.max(0, (t - t0) / 2200));
+        const v = from + Math.sin(k * Math.PI * 2) * 22 * (1 - k * 0.35);
+        range.value = k < 1 ? v : from;
+        stage.style.setProperty('--pos', `${range.value}%`);
+        if (k < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }), { threshold: 0.6 });
+    $$('[data-compare]').forEach((fig) => peek.observe(fig));
+  }
+
   /* ---------- Filtr proměn ---------- */
   const tabs = $$('.tabs__btn');
   if (tabs.length) {
@@ -129,6 +154,46 @@
       frame.replaceChildren(v);
       v.play().catch(() => {});
     });
+  });
+
+  /* ---------- Galerie: tlačítko „fotky“ a video v okně ---------- */
+  $$('[data-open-photos]').forEach((b) => b.addEventListener('click', () => {
+    b.closest('.case').querySelector('[data-gallery] a').click();
+  }));
+  const vm = $('[data-vmodal]');
+  if (vm) {
+    const player = $('video', vm);
+    $$('[data-play]').forEach((b) => b.addEventListener('click', () => {
+      player.src = b.dataset.play;
+      vm.showModal();
+      player.play().catch(() => {});
+    }));
+    $('.vmodal__close', vm).addEventListener('click', () => vm.close());
+    vm.addEventListener('click', (e) => { if (e.target === vm) vm.close(); });
+    vm.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
+  }
+
+  /* ---------- Porovnání pedikúr: na mobilu dvě záložky místo dvou sloupců pod sebou ---------- */
+  $$('.pvs').forEach((box) => {
+    const cols = $$('.pvs__col', box);
+    const wrap = $('.pvs__cols', box);
+    if (cols.length !== 2 || !wrap) return;
+    const bar = document.createElement('div');
+    bar.className = 'pvs__tabs';
+    const short = ['Základní', 'Rozšířená'];
+    const pick = (n) => {
+      cols.forEach((c, i) => c.classList.toggle('is-off', i !== n));
+      [...bar.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    };
+    short.forEach((label, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', () => pick(i));
+      bar.append(b);
+    });
+    wrap.before(bar);
+    pick(0);
   });
 
   /* ---------- Mapa: načte se až po kliknutí ---------- */
