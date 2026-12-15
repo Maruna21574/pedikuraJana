@@ -31,7 +31,7 @@ page_head('Cookies', 'Zásady *cookies*', 'Co jsou cookies, které používáme 
         <p>Analytické ani reklamní cookies nepoužíváme.</p>
 
         <h2>Jak změnit nastavení</h2>
-        <p>Informace o cookies si můžete kdykoli znovu zobrazit tlačítkem <button class="legal__link" type="button" data-cc="customize">Nastavení cookies</button>, které je také v patičce webu a jako malá ikona v levém dolním rohu. Cookies lze také smazat nebo zablokovat v nastavení vašeho prohlížeče, v tom případě ale nemusí některé části webu fungovat.</p>
+        <p>Informace o cookies si můžete kdykoli znovu zobrazit tlačítkem <button class="legal__link" type="button" data-cc="customize">Nastavení cookies</button>, které najdete také v patičce webu. Cookies lze také smazat nebo zablokovat v nastavení vašeho prohlížeče, v tom případě ale nemusí některé části webu fungovat.</p>
 
         <h2>Další informace</h2>
         <p>Jak nakládáme s osobními údaji, najdete v <a href="<?= e(url('ochrana-osobnich-udaju')) ?>">zásadách ochrany osobních údajů</a>.</p>

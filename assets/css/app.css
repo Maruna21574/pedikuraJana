@@ -282,3 +282,26 @@
 /* Ceník: mezera pod porovnáním pedikúr */
 #rozdil.block { padding-bottom: clamp(2rem, 5vw, 4rem); }
 #rozdil .pvs { margin-bottom: 0; }
+
+/* Plovoucí ikonka cookies je skrytá; nastavení je v patičce */
+.cc-revisit, .cc-revisit:not([hidden]) { display: none !important; }
+
+/* Rezervace na mobilu: bez bílého boxu, služby jako kompaktní řádky */
+@media (max-width: 720px) {
+  .rz__main { gap: .8rem; }
+  .rz .rz-step { padding: .4rem 0 .2rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+  .rz-step legend { margin-bottom: .6rem; font-size: 1.2rem; }
+  .rz-hint { margin-bottom: .4rem; font-size: .8rem; line-height: 1.4; }
+  .rz-group { margin: .9rem 0 .45rem; font-size: .66rem; }
+  .rz-items { gap: .4rem; }
+  .rz-item { flex-wrap: nowrap; gap: .6rem; padding: .55rem .65rem; border-radius: 13px; min-height: 48px; }
+  .rz-item__box { width: 22px; height: 22px; border-radius: 7px; }
+  .rz-item__box::after { left: 7px; top: 3px; width: 5px; height: 10px; }
+  .rz-item__txt { flex-basis: auto; line-height: 1.25; }
+  .rz-item__txt strong { font-family: 'Inter', sans-serif; font-size: .86rem; line-height: 1.25; }
+  .rz-item__txt small { display: none; }
+  .rz-item__meta { flex-basis: auto; display: grid; justify-items: end; padding-left: 0; }
+  .rz-item__meta b { font-size: .84rem; }
+  .rz-item__meta small { font-size: .7rem; }
+  .rz-diff summary { padding-top: .8rem; font-size: .84rem; }
+}
