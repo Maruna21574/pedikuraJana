@@ -305,3 +305,79 @@
   .rz-item__meta small { font-size: .7rem; }
   .rz-diff summary { padding-top: .8rem; font-size: .84rem; }
 }
+
+/* ---------- Písmo: patkové jen pro velké nadpisy, všechno ostatní Inter ---------- */
+h3, h4,
+.nav ul li > a, .nav ul li > a span,
+.prices .name, .prices .sum,
+figure.compare figcaption,
+details summary,
+main li > a, main li > strong, main li > a .name,
+.sheet__row strong, .hero__call a, .d-chip strong,
+.d-body .prose p:first-child,
+.kt__phone, .kt__mail, .kt__book address, main dd > address, main dd > a,
+.rz-cal__head strong,
+.pvs__col h3, .rz-sum h3, .cc h3, .cc-cat__row h3, .vc__sub {
+  font-family: 'Inter', "Helvetica Neue", Arial, sans-serif !important;
+}
+h3, h4, .pvs__col h3 { font-weight: 500; }
+.prices .sum, .hero__call a, .d-chip strong { font-weight: 600; }
+@media (max-width: 820px) { .site-header .nav > ul > li > a { font-size: 1.25rem; font-weight: 500; } }
+.d-body .prose p:first-child { font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+
+/* ---------- Rezervace na mobilu: menší kalendář, časy a formulář ---------- */
+@media (max-width: 720px) {
+  .rz-when { gap: .7rem; }
+  .rz-cal__head { margin-bottom: .4rem; }
+  .rz-cal__head strong { font-size: .98rem; font-weight: 500; }
+  .rz-cal__head button { width: 38px; height: 38px; font-size: 1.25rem; }
+  .rz-cal__week span { font-size: .62rem; padding-bottom: .15rem; }
+  .rz-cal__week, .rz-cal__grid { gap: 3px; }
+  .rz-cal__grid button { aspect-ratio: auto; height: 38px; border-radius: 10px; font-size: .84rem; }
+  .rz-times__title { margin: 0 0 .5rem; font-size: .82rem; }
+  .rz-times__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+  .rz-times__grid button { min-height: 38px; padding: 0; border-radius: 11px; font-size: .84rem; }
+
+  .rz .rz-step .field { margin-bottom: .6rem; gap: .25rem; }
+  .rz .rz-step .field-row { gap: 0; }
+  .rz .rz-step .field label:not(.check) { margin-bottom: .25rem; font-size: .64rem; letter-spacing: .08em; }
+  .rz .rz-step .field input:not([type=checkbox]) { height: 44px; min-height: 44px; padding: 0 .8rem; border-radius: 11px; font-size: 16px; }
+  .rz .rz-step .field textarea { min-height: 68px; height: 68px; padding: .55rem .8rem; border-radius: 11px; font-size: 16px; }
+  .rz .rz-step .field input::placeholder, .rz .rz-step .field textarea::placeholder { font-size: .84rem; }
+  .rz .rz-step .check { font-size: .78rem; line-height: 1.4; gap: .6rem; }
+  .rz-nav { gap: .4rem; padding: .5rem; }
+  .rz-nav__sum { font-size: .78rem !important; }
+  .rz-nav__btns .btn { min-height: 44px; padding-block: .5rem; font-size: .7rem; }
+}
+
+/* ---------- Formuláře na mobilu (kontakt, poukaz) a tlačítka v detailu služby ---------- */
+@media (max-width: 720px) {
+  main form:not(.rz) .field { margin-bottom: .65rem; gap: .25rem; }
+  main form:not(.rz) .field label:not(.check):not(.chip), main form:not(.rz) fieldset legend { margin-bottom: .25rem; font-size: .64rem; letter-spacing: .08em; }
+  main form:not(.rz) .field input:not([type=checkbox]):not([type=radio]):not([type=hidden]) { height: 44px; min-height: 44px; padding: 0 .8rem; border-radius: 11px; font-size: 16px; }
+  main form:not(.rz) .field textarea { min-height: 92px; height: 92px; padding: .55rem .8rem; border-radius: 11px; font-size: 16px; }
+  main form:not(.rz) input::placeholder, main form:not(.rz) textarea::placeholder { font-size: .84rem; }
+  main form:not(.rz) .check { font-size: .78rem; line-height: 1.4; gap: .6rem; }
+  main form:not(.rz) .check input { width: 20px; height: 20px; }
+  main form:not(.rz) button[type=submit].btn { min-height: 46px; padding-block: .55rem; font-size: .7rem; }
+  main form:not(.rz) h2 { font-size: 1.35rem; margin-bottom: .4rem; }
+  main form:not(.rz) h2 + p { font-size: .84rem; line-height: 1.45; margin-bottom: .8rem; }
+  main form:not(.rz) .chip, main form:not(.rz) .chip span { font-size: .68rem; letter-spacing: .05em; }
+  main form:not(.rz) .chip { min-height: 38px; padding: .45rem .75rem; }
+  main form:not(.rz) .chip:has(span) { padding: 0; }
+  main form:not(.rz) .chip span { min-height: 38px; padding: .45rem .75rem; }
+  main form:not(.rz) .chips { gap: .4rem; }
+  main form:not(.rz) .vc__sub { margin: 1.1rem 0 .6rem; font-size: 1.05rem; }
+  .vc__form { padding: 1.1rem .9rem !important; border-radius: 20px !important; }
+
+  .d-hero .btn-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: stretch; width: 100%; }
+  .d-hero .btn-row > * { margin: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; }
+  .d-hero .btn-row .btn { padding: .5rem .8rem; font-size: .7rem; letter-spacing: .1em; }
+  .d-hero .btn-row .link { gap: .4rem; padding: .5rem 1.1rem; border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: .7rem; letter-spacing: .1em; }
+  .d-hero .btn-row .link::after, .d-hero .btn-row .link::before { display: none; }
+  .d-hero .lead { font-size: 1rem; line-height: 1.55; }
+}
+@media (max-width: 720px) {
+  main form .swatches { gap: .4rem; }
+  main form .swatches .sw span { min-height: 38px; padding: .4rem .7rem; gap: .45rem; font-size: .68rem; letter-spacing: .05em; }
+}
