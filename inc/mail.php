@@ -7,27 +7,27 @@ require_once __DIR__ . '/config.php';
 /** id => [název v adminu, komu chodí, předmět, text]. Zástupné značky se doplní samy. */
 const MAIL_TEMPLATES = [
     'booking_client_confirmed' => ['Rezervace potvrzena', 'klientce', 'Váš termín je rezervovaný: {datum} v {cas}',
-        "Dobrý den, {jmeno},\n\nděkuji za rezervaci. Váš termín je potvrzený, těším se na vás.\n\nKdyby se vám to nehodilo, dejte mi prosím vědět co nejdříve na {telefon} nebo termín zrušte tlačítkem níže.\n\nJana"],
+        "Dobrý den, {jmeno},\n\nděkuji za rezervaci. Váš termín je potvrzený, těším se na vás.\n\nKdyby se vám to nehodilo, dejte mi prosím vědět co nejdříve na {telefon} nebo termín zrušte tlačítkem níže.\n\nS pozdravem,\nJana"],
     'booking_client_pending'   => ['Rezervace čeká na potvrzení', 'klientce', 'Přijala jsem vaši rezervaci: {datum} v {cas}',
-        "Dobrý den, {jmeno},\n\nděkuji za rezervaci. Termín je pro vás předběžně držený, ještě vám ho potvrdím e-mailem nebo telefonicky.\n\nJana"],
+        "Dobrý den, {jmeno},\n\nděkuji za rezervaci. Termín je pro vás předběžně držený, ještě vám ho potvrdím e-mailem nebo telefonicky.\n\nS pozdravem,\nJana"],
     'booking_client_moved'     => ['Termín přesunut', 'klientce', 'Změna termínu: {datum} v {cas}',
-        "Dobrý den, {jmeno},\n\nváš termín byl změněn. Nové údaje najdete níže. Pokud vám nevyhovuje, ozvěte se prosím na {telefon}.\n\nJana"],
+        "Dobrý den, {jmeno},\n\nváš termín byl změněn. Nové údaje najdete níže. Pokud vám nevyhovuje, ozvěte se prosím na {telefon}.\n\nS pozdravem,\nJana"],
     'booking_client_cancelled' => ['Rezervace zrušena', 'klientce', 'Zrušená rezervace: {datum} v {cas}',
-        "Dobrý den, {jmeno},\n\nrezervace níže byla zrušena. Nový termín si můžete kdykoli vybrat na webu nebo mi zavolat na {telefon}.\n\nJana"],
+        "Dobrý den, {jmeno},\n\nrezervace níže byla zrušena. Nový termín si můžete kdykoli vybrat na webu nebo mi zavolat na {telefon}.\n\nS pozdravem,\nJana"],
     'booking_admin_new'        => ['Nová rezervace', 'vám', 'Nová rezervace: {jmeno}, {datum} v {cas}',
         "Přišla nová rezervace z webu."],
     'booking_admin_cancelled'  => ['Klientka zrušila termín', 'vám', 'Zrušený termín: {jmeno}, {datum} v {cas}',
         "Klientka zrušila svůj termín přes odkaz v e-mailu. Čas je znovu volný."],
     'voucher_client'           => ['Dárkový poukaz', 'kupující', 'Váš dárkový poukaz {kod}',
-        "Dobrý den, {jmeno},\n\nděkuji za objednávku dárkového poukazu. Tlačítkem níže poukaz otevřete, stáhnete jako PDF nebo obrázek a můžete ho i vytisknout.\n\n{platba}\n\nJana"],
+        "Dobrý den, {jmeno},\n\nděkuji za objednávku dárkového poukazu. Tlačítkem níže poukaz otevřete, stáhnete jako PDF nebo obrázek a můžete ho i vytisknout.\n\n{platba}\n\nS pozdravem,\nJana"],
     'voucher_client_pending'   => ['Objednávka poukazu (čeká na platbu)', 'kupující', 'Objednávka dárkového poukazu {kod}',
-        "Dobrý den, {jmeno},\n\nděkuji za objednávku dárkového poukazu. Jakmile přijmu platbu, pošlu vám poukaz na tento e-mail.\n\n{platba}\n\nJana"],
+        "Dobrý den, {jmeno},\n\nděkuji za objednávku dárkového poukazu. Jakmile přijmu platbu, pošlu vám poukaz na tento e-mail.\n\n{platba}\n\nS pozdravem,\nJana"],
     'voucher_admin_new'        => ['Nová objednávka poukazu', 'vám', 'Nový poukaz {kod} na {castka}',
         "Přišla nová objednávka dárkového poukazu."],
     'contact_admin'            => ['Zpráva z kontaktního formuláře', 'vám', 'Zpráva z webu: {jmeno}',
         "Někdo vám napsal přes kontaktní formulář."],
     'contact_client'           => ['Potvrzení zprávy', 'pisateli (pokud uvedl e-mail)', 'Vaše zpráva dorazila',
-        "Dobrý den,\n\nděkuji za zprávu, ozvu se vám co nejdříve. Pokud to spěchá, zavolejte na {telefon}.\n\nJana"],
+        "Dobrý den,\n\nděkuji za zprávu, ozvu se vám co nejdříve. Pokud to spěchá, zavolejte na {telefon}.\n\nS pozdravem,\nJana"],
 ];
 
 function mail_settings(): array
@@ -46,6 +46,17 @@ function mail_template(string $id): array
     ];
 }
 
+/** Adresu a telefon v už escapovaném textu obalí vlastním odkazem, jinak z nich poštovní aplikace udělá modré odkazy. */
+function mail_links(string $html, string $color): string
+{
+    $a = static fn (string $href, string $label): string => '<a href="' . e($href) . '" style="color:' . $color . ';text-decoration:none">' . $label . '</a>';
+    $addr = e(ADDRESS_1 . ', ' . ADDRESS_2);
+    return strtr($html, [
+        $addr    => $a('https://www.google.com/maps/search/?api=1&query=' . rawurlencode(ADDRESS_1 . ', ' . ADDRESS_2), $addr),
+        e(PHONE) => $a('tel:' . PHONE_LINK, e(PHONE)),
+    ]);
+}
+
 /** Celý HTML e-mail s logem v hlavičce a kontakty v patičce. */
 function mail_html(string $text, array $rows, ?array $button): string
 {
@@ -53,7 +64,7 @@ function mail_html(string $text, array $rows, ?array $button): string
     $body = '';
     foreach (preg_split('/\n\s*\n/', trim(str_replace("\r\n", "\n", $text))) ?: [] as $p) {
         if (trim($p) === '') continue;
-        $body .= '<p style="margin:0 0 16px">' . nl2br(e(trim($p)), false) . '</p>';
+        $body .= '<p style="margin:0 0 16px">' . nl2br(mail_links(e(trim($p)), '#3B3631'), false) . '</p>';
     }
     if ($rows) {
         $body .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 22px;background:#FAF8F5;border:1px solid #EEE8DF;border-radius:14px">';
@@ -63,7 +74,7 @@ function mail_html(string $text, array $rows, ?array $button): string
             $b = $first ? '' : 'border-top:1px solid #EEE8DF;';
             $first = false;
             $body .= '<tr><td valign="top" style="' . $b . 'padding:11px 16px;width:34%;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#6B5D4D">' . e((string) $label)
-                . '</td><td valign="top" style="' . $b . 'padding:11px 16px 11px 0;color:#3B3631">' . nl2br(e((string) $value), false) . '</td></tr>';
+                . '</td><td valign="top" style="' . $b . 'padding:11px 16px 11px 0;color:#3B3631">' . nl2br(mail_links(e((string) $value), '#3B3631'), false) . '</td></tr>';
         }
         $body .= '</table>';
     }
@@ -78,7 +89,7 @@ function mail_html(string $text, array $rows, ?array $button): string
         . '<tr><td align="center" style="padding:0 20px"><div style="width:64px;height:1px;background:#B8A590;margin:10px auto"></div></td></tr>'
         . '<tr><td style="padding:16px 32px 28px">' . $body . '</td></tr>'
         . '<tr><td align="center" style="padding:20px 28px;background:#4A443D;font-size:13px;line-height:1.7;color:#DDD0BF">'
-        . '<strong style="color:#ffffff">JANA – Přístrojová pedikúra</strong><br>' . e(ADDRESS_1 . ', ' . ADDRESS_2) . '<br>'
+        . '<strong style="color:#ffffff">JANA – Přístrojová pedikúra</strong><br>' . mail_links(e(ADDRESS_1 . ', ' . ADDRESS_2), '#DDD0BF') . '<br>'
         . '<a href="tel:' . e(PHONE_LINK) . '" style="color:#DDD0BF;text-decoration:none">' . e(PHONE) . '</a> · <a href="mailto:' . e(EMAIL) . '" style="color:#DDD0BF;text-decoration:none">' . e(EMAIL) . '</a>'
         . '</td></tr></table></td></tr></table></body></html>';
 }
