@@ -21,14 +21,14 @@ $nav       = $page['nav'] ?? '';
  */
 $serviceLinks = [];
 foreach ($services as $slug => $svc) {
-    $serviceLinks['sluzby/' . $slug] = [$svc['title'], 'sluzby/' . $slug, $svc['icon'], $svc['short']];
+    $serviceLinks['sluzby/' . $slug] = [$svc['title'], 'sluzby/' . $slug, $svc['icon'], $svc['short'], $svc['hero'] ?? ''];
 }
-$serviceLinks['cenik'] = ['Kompletní ceník', 'cenik', 'tag', 'Přehledné ceny bez překvapení, platba v salonu.'];
+$serviceLinks['cenik'] = ['Kompletní ceník', 'cenik', 'tag', 'Přehledné ceny bez překvapení, platba v salonu.', 'pedikura/po2.jpg'];
 
 $menu = [
     'sluzby'  => ['Služby', 'sluzby', $serviceLinks],
     'cenik'   => ['Ceník', 'cenik', []],
-    'galerie' => ['Galerie', 'galerie', ['galerie' => ['Fotogalerie a videa', 'galerie', 'image', 'Salon, ošetření i přípravky.'], 'promeny' => ['Proměny před a po', 'promeny', 'compare', 'Posuvníkem porovnejte výsledky.']]],
+    'galerie' => ['Galerie', 'galerie', ['galerie' => ['Fotogalerie a videa', 'galerie', 'image', 'Salon, ošetření i přípravky.', 'priestory/priestor.jpg'], 'promeny' => ['Proměny před a po', 'promeny', 'compare', 'Posuvníkem porovnejte výsledky.', 'paty2/pata-po.jpg']]],
     'poukazy' => ['Poukazy', 'darkove-poukazy', []],
     'o-mne'   => ['O mně', 'o-mne', []],
     'kontakt' => ['Kontakt', 'kontakt', []],
@@ -111,10 +111,14 @@ $schema = [
                             <a href="<?= e(url($href)) ?>"<?= $current ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
                             <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Rozbalit nabídku: <?= e($label) ?>"><?= icon('chevron', 16) ?></button>
                             <ul class="sub<?= count($children) > 3 ? ' sub--wide' : '' ?>">
-                                <?php foreach ($children as $ck => [$cl, $ch, $ci, $cd]): ?>
+                                <?php foreach ($children as $ck => [$cl, $ch, $ci, $cd, $cp]): ?>
                                     <li<?= $ck === 'cenik' ? ' class="sub__all"' : '' ?>>
                                         <a href="<?= e(url($ch)) ?>"<?= $nav === $ck ? ' aria-current="page"' : '' ?>>
-                                            <span class="sub__ico"><?= icon($ci, 20) ?></span>
+                                            <?php if ($cp !== ''): ?>
+                                                <span class="sub__ico sub__ico--photo"><img src="<?= e(thumb($cp)) ?>" alt="" width="52" height="52" loading="lazy"></span>
+                                            <?php else: ?>
+                                                <span class="sub__ico"><?= icon($ci, 20) ?></span>
+                                            <?php endif; ?>
                                             <span class="sub__txt"><strong><?= e($cl) ?></strong><small><?= e($cd) ?></small></span>
                                         </a>
                                     </li>
