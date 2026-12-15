@@ -6,31 +6,28 @@ $page = [
 ];
 require __DIR__ . '/inc/header.php';
 
-$steps = $services['pristrojova-pedikura']['steps'];
+require __DIR__ . '/inc/gallery.php';
 
-// Fotky pro náhled galerie na úvodu: [soubor, popisek]
-$bento = [
-    ['priestory/priestor.jpg',           'Salon'],
-    ['pedikura/po1.jpg',                 'Pedikúra a gel lak'],
-    ['kozmetika/produkty.jpg',           'Přípravky'],
-    ['paty1/po-pata.jpg',                'Paty a chodidla'],
-    ['dratova-spona/dratova-spona.jpg',  'Zarůstající nehty'],
-    ['testovanie-mykozy/test.jpg',       'Test na mykózu'],
-    ['pedikura/po2.jpg',                 'Pedikúra a gel lak'],
-    ['kozmetika/produkty-2.jpg',         'Přípravky'],
-    ['popraskane-paty/po.jpg',           'Popraskané paty'],
-    ['kurieoko/po.jpg',                  'Kuří oko'],
-];
+$steps = $services['pristrojova-pedikura']['steps'] ?? [];
+
+// Náhled galerie na úvodu: z každého případu jedna fotka (přednostně „po“)
+$bento = [];
+foreach ($gallery_cases as $c) {
+    $file = $c['after'][0] ?? $c['photos'][0] ?? null;
+    if ($file) $bento[] = [$file, $c['title']];
+}
+usort($bento, static fn ($a, $b) => (int) !str_starts_with($a[0], 'priestory/') <=> (int) !str_starts_with($b[0], 'priestory/'));
+$bento = array_slice($bento, 0, 10);
 ?>
 
 <section class="hero">
-    <img class="hero__bg" src="<?= e(img('priestory/priestor.jpg')) ?>" alt="Interiér salonu JANA – Přístrojová pedikúra v Litvínově" fetchpriority="high">
+    <img class="hero__bg" src="<?= e(img(t('home.hero'))) ?>" alt="Interiér salonu JANA – Přístrojová pedikúra v Litvínově" fetchpriority="high">
     <div class="hero__shade"></div>
     <div class="wrap hero__inner">
         <div class="hero__panel reveal">
-            <p class="label">Litvínov · Náměstí Míru 336</p>
-            <h1>Chodidla v dobrých <em>rukou.</em></h1>
-            <p class="hero__lead">Přístrojová pedikúra zaměřená na čistou a precizní práci, hygienu a pohodlí klienta. Každému ošetření věnuji dostatek času a důraz na detail.</p>
+            <p class="label"><?= e(t('home.label')) ?></p>
+            <h1><?= em(t('home.title')) ?></h1>
+            <p class="hero__lead"><?= e(t('home.lead')) ?></p>
             <div class="btn-row">
                 <a class="btn btn--solid" href="<?= e(url('rezervace')) ?>"><span>Rezervovat termín</span><?= icon('arrow', 18) ?></a>
                 <a class="btn btn--outline" href="<?= e(url('cenik')) ?>"><span>Ceník služeb</span></a>
@@ -46,8 +43,8 @@ $bento = [
 <section class="section section--sand">
     <div class="wrap">
         <div class="section-head reveal">
-            <h2>Naše <em>služby</em></h2>
-            <p>Od pravidelné přístrojové pedikúry až po ošetření zarůstajících nehtů a orientační test na mykózu.</p>
+            <h2><?= em(t('home.services')) ?></h2>
+            <p><?= e(t('home.services_txt')) ?></p>
         </div>
         <?php service_cards($services, ['domaci-pece']); ?>
     </div>
@@ -56,15 +53,13 @@ $bento = [
 <section class="section">
     <div class="wrap split">
         <div class="split__media wipe">
-            <img src="<?= e(img('priestory/priestor.jpg')) ?>" alt="Salon JANA – Přístrojová pedikúra" loading="lazy" style="object-position:30% 50%">
+            <img src="<?= e(img(t('home.salon_img'))) ?>" alt="Salon JANA – Přístrojová pedikúra" loading="lazy" style="object-position:30% 50%">
         </div>
         <div class="reveal">
-            <h2>Klid, čistota a <em>čas jen pro vás</em></h2>
-            <p>Salon je zařízený v jemných neutrálních barvách: bílá, světlá šedá, přírodní dřevo a černé detaily. Přesně takovou atmosféru chci pro vás vytvořit.</p>
+            <h2><?= em(t('home.salon')) ?></h2>
+            <p><?= e(t('home.salon_txt')) ?></p>
             <ul class="ticks">
-                <li>Sterilizované nástroje a jednorázové brusné nástavce</li>
-                <li>Profesionální kosmetika PODOPHARM Therapy</li>
-                <li>Individuální přístup, bez spěchu</li>
+                <?php foreach (array_filter(array_map('trim', explode("\n", t('home.salon_list')))) as $li): ?><li><?= e($li) ?></li><?php endforeach; ?>
             </ul>
             <a class="btn btn--solid" href="<?= e(url('o-mne')) ?>"><span>Více o mně</span></a>
         </div>
@@ -75,7 +70,7 @@ $bento = [
     <div class="wrap process">
         <div class="process__grid">
             <div class="reveal">
-                <h2>Moderní technika, <em>šetrně</em> a přesně</h2>
+                <h2><?= em(t('home.process')) ?></h2>
                 <ol>
                     <?php foreach ($steps as [$h, $t]): ?>
                         <li><strong><?= e($h) ?></strong><span><?= e($t) ?></span></li>
@@ -91,14 +86,14 @@ $bento = [
 <section class="section">
     <div class="wrap">
         <div class="section-head reveal">
-            <h2>Nahlédněte <em>do salonu</em></h2>
-            <p>Salon, ošetření, přípravky i videa. Vše přehledně rozdělené podle témat.</p>
+            <h2><?= em(t('home.gallery')) ?></h2>
+            <p><?= e(t('home.gallery_txt')) ?></p>
         </div>
         <div class="gslider reveal" data-gslider>
             <div class="gslider__track" data-gallery tabindex="0" aria-label="Fotogalerie salonu">
                 <?php foreach ($bento as [$file, $cap]): ?>
                     <a class="gslider__slide" href="<?= e(img($file)) ?>">
-                        <img src="<?= e(img('thumbs/' . $file)) ?>" alt="<?= e($cap) ?>" loading="lazy" draggable="false">
+                        <img src="<?= e(thumb($file)) ?>" alt="<?= e($cap) ?>" loading="lazy" draggable="false">
                         <span><?= e($cap) ?></span>
                     </a>
                 <?php endforeach; ?>
@@ -121,8 +116,8 @@ $bento = [
 <section class="section section--sand">
     <div class="wrap">
         <div class="section-head reveal">
-            <h2>Výsledky mluví <em>samy za sebe</em></h2>
-            <p>Posunutím jezdce porovnejte stav před a po ošetření.</p>
+            <h2><?= em(t('home.results')) ?></h2>
+            <p><?= e(t('home.results_txt')) ?></p>
         </div>
         <div class="grid-3">
             <?php foreach (array_slice($transformations, 0, 3) as $i => $t): ?>
@@ -132,20 +127,22 @@ $bento = [
     </div>
 </section>
 
+<?php if ($reviews): ?>
 <section class="section section--white">
     <div class="wrap">
         <div class="section-head reveal">
-            <h2>Co říkají <em>klientky</em></h2>
-            <p>Skutečné recenze z Googlu od klientek, které se vrací.</p>
+            <h2><?= em(t('home.reviews')) ?></h2>
+            <p><?= e(t('home.reviews_txt')) ?></p>
         </div>
         <?php reviews_slider($reviews); ?>
     </div>
 </section>
+<?php endif; ?>
 
 <section class="section">
     <div class="wrap duo">
         <div class="panel reveal">
-            <h2>Přehledné a férové ceny</h2>
+            <h2><?= em(t('home.prices')) ?></h2>
             <ul class="prices">
                 <?php foreach (array_slice($price_main, 0, 4) as [$name, $note, $price, $href]): ?>
                     <li><a href="<?= e(url($href)) ?>"><span class="name"><?= e($name) ?></span></a><span class="dots"></span><span class="sum"><?= e($price) ?></span></li>
@@ -156,8 +153,8 @@ $bento = [
 
         <div class="gift reveal">
             <div>
-                <h2>Darujte chvíli <em>péče</em></h2>
-                <p>Dárkové poukazy jsou k dispozici v elektronické podobě. Hodnotu poukazu si zvolíte sami.</p>
+                <h2><?= em(t('home.gift')) ?></h2>
+                <p><?= e(t('home.gift_txt')) ?></p>
             </div>
             <a class="btn btn--light" href="<?= e(url('darkove-poukazy')) ?>"><span>Zjistit více</span></a>
         </div>

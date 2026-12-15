@@ -1,30 +1,35 @@
 # JANA – Přístrojová pedikúra (web)
 
-PHP + HTML + JS + SCSS, bez databáze. Běží na běžném Apache hostingu (WebSupport).
+PHP + HTML + JS. Web pro pedikurajana.com: online rezervace, dárkové poukazy, administrace.
+Databáze se nezřizuje, údaje se ukládají do SQLite souboru ve složce `data/`.
 
-## Nasazení na WebSupport
-Nahrajte přes FTP do kořene webu (`web/`):
-`*.php, .htaccess, inc/, assets/`
+## Požadavky na hosting
+PHP 8.1+ s rozšířeními `pdo_sqlite`, `gd`, `mbstring`, `curl`, `fileinfo`; Apache s `.htaccess`.
 
-**Nenahrávejte**: složku `img/` (původní velké fotky), `node_modules/`, `package.json`, `README.md`, `assets/scss/`, `data/` (vytvoří se samo).
+## Nasazení
+1. Nahrajte přes FTP do kořene webu: `*.php`, `.htaccess`, `admin/`, `assets/` (bez `assets/scss/`), `inc/`, `data/`.
+   **Nenahrávejte**: `img/`, `node_modules/`, `package*.json`, `README.md`.
+2. Ve složce `data/` musí být `.htaccess` a `admin.json` (přístup do adminu). Oba soubory jsou skryté před webem;
+   `admin.json` **není v gitu** (repozitář je veřejný), nahraje se jen přes FTP z počítače.
+3. Zapisovatelné musí být: `data/`, `assets/img/uploads/`, `assets/img/thumbs/`, `assets/video/uploads/`.
+4. Otevřete `https://pedikurajana.com/admin/` a:
+   - **E-maily**: vyplňte SMTP ke schránce info@pedikurajana.com a pošlete zkušební e-mail,
+   - **Otevírací doba**: nastavte skutečné hodiny,
+   - **Ceník**: zkontrolujte délku jednotlivých služeb v minutách,
+   - **Dárkové poukazy → Nastavení**: doplňte údaje k platbě a platnost.
+5. Ověřte, že `https://pedikurajana.com/data/app.sqlite` vrací 403.
 
-Hezké URL (`/cenik`, `/sluzby/gel-lak`) zajišťuje `.htaccess` (mod_rewrite je na WebSupportu zapnutý).
+**Při dalších aktualizacích webu nepřepisujte na serveru složku `data/` ani složky `uploads/`** –
+jsou v nich rezervace, poukazy, změny z adminu a nahrané fotky.
 
-## Rezervační formulář
-V `inc/config.php` nastavte `RESERVATION_EMAIL` na e-mail, kam mají chodit rezervace
-(nejlépe adresa na vaší doméně). Každá rezervace se navíc ukládá do `data/rezervace.log`
-(složka je chráněná `.htaccess`). Pokud e-mail nenastavíte, rezervace se ukládají jen do souboru.
-
-## Úpravy
-- Texty služeb a ceník: `inc/data.php`
-- Telefon, adresa, sociální sítě: `inc/config.php`
-- Galerie: stačí přidat JPG do `assets/img/<složka>/` (a zmenšeninu do `assets/img/thumbs/<složka>/`)
-- Barvy a písma: `assets/scss/_variables.scss`
-
-## SCSS
+## Zapomenuté heslo
+Na počítači s PHP spusťte a výsledný soubor nahrajte do `data/admin.json`:
 ```
-npm install
-npm run build   # assets/css/main.css
-npm run watch
+php -r "echo json_encode(['user'=>'admin','hash'=>password_hash('NOVE-HESLO', PASSWORD_DEFAULT)]);" > admin.json
 ```
-Zkompilované `assets/css/main.css` je už hotové a nahrává se na hosting.
+
+## Co je kde
+- Obsah, ceny, služby, galerie, texty, SEO, e-maily, SMS: administrace `/admin/`
+- Výchozí obsah: `inc/data.php`, `inc/texts.php`, `inc/gallery.php`, `inc/seo.php`
+- Styly: `assets/css/main.css` + `assets/css/app.css` (rezervace, galerie, porovnání, poukaz).
+  Pozor: `main.css` obsahuje ruční úpravy, které nejsou v `assets/scss/`. **Nespouštějte `npm run build`, přepsal by je.**

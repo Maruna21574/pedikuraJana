@@ -1,13 +1,15 @@
 <?php
+require_once __DIR__ . '/inc/data.php';
+$__first = implode(', ', array_map(static fn ($r) => mb_strtolower($r[0]) . ' ' . $r[2], array_slice($price_main, 0, 3)));
 $page = [
     'title' => 'Ceník služeb',
-    'desc'  => 'Ceník přístrojové pedikúry v Litvínově: přístrojová pedikúra 750 Kč, rozšířená 950 Kč, gel lak 390 Kč, ošetření zarůstajících nehtů a kuřích ok.',
+    'desc'  => 'Ceník přístrojové pedikúry v Litvínově: ' . $__first . ', ošetření zarůstajících nehtů a kuřích ok.',
     'nav'   => 'cenik',
     'path'  => 'cenik',
 ];
 require __DIR__ . '/inc/header.php';
 
-page_head('Ceník', 'Ceník *služeb*', 'Přehledné ceny bez překvapení. Platba v salonu.');
+page_head('Ceník', t('prices.title'), t('prices.lead'));
 ?>
 
 <section class="block">
@@ -38,7 +40,7 @@ page_head('Ceník', 'Ceník *služeb*', 'Přehledné ceny bez překvapení. Plat
                 </ul>
             </div>
 
-            <p class="menu__note"><?= icon('clock', 24) ?><span>U rozsáhlejších či časově náročnějších ošetření může být účtován příplatek <strong>od 100 Kč</strong>.</span></p>
+            <p class="menu__note"><?= icon('clock', 24) ?><span><?= str_replace(['<em>', '</em>'], ['<strong>', '</strong>'], em(t('prices.note'))) ?></span></p>
 
             <div class="menu__trio">
                 <div><strong>Sterilizované nástroje</strong><span>Pro vaši bezpečnost.</span></div>
@@ -49,50 +51,9 @@ page_head('Ceník', 'Ceník *služeb*', 'Přehledné ceny bez překvapení. Plat
     </div>
 </section>
 
-<section class="block">
+<section class="block" id="rozdil">
     <div class="wrap">
-        <div class="section-head reveal">
-            <h2 class="">Jaký je <em>rozdíl?</em></h2>
-            <p>Základní a rozšířená přístrojová pedikúra: co obě zahrnují a pro koho jsou vhodné.</p>
-        </div>
-
-        <table class="vs reveal">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th scope="col">Přístrojová pedikúra<small>750 Kč · pravidelná péče</small></th>
-                    <th scope="col">Rozšířená pedikúra<small>950 Kč · důkladnější péče</small></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th scope="row">Nehty</th>
-                    <td data-l="Přístrojová pedikúra" colspan="2">Úprava délky a tvaru nehtů, ošetření nehtových valů a kůžičky. Součástí obou ošetření.</td>
-                </tr>
-                <tr>
-                    <th scope="row">Kůže</th>
-                    <td data-l="Přístrojová pedikúra">Odstranění běžné zrohovatělé kůže pomocí moderní přístrojové techniky a pododisku.</td>
-                    <td data-l="Rozšířená pedikúra">Ošetření většího rozsahu zrohovatělé a suché pokožky pomocí moderní přístrojové techniky a pododisku.</td>
-                </tr>
-                <tr>
-                    <th scope="row">Vyhlazení</th>
-                    <td data-l="Obě" colspan="2">Vyhlazení chodidel olejem a pododiskem.</td>
-                </tr>
-                <tr>
-                    <th scope="row">Závěr</th>
-                    <td data-l="Obě" colspan="2">Závěrečná hydratační péče.</td>
-                </tr>
-                <tr>
-                    <th scope="row">Vhodné pro</th>
-                    <td data-l="Přístrojová pedikúra"><strong>Pravidelně udržovaná chodidla.</strong></td>
-                    <td data-l="Rozšířená pedikúra"><strong>Chodidla dlouhodobě bez péče, výrazně suchou pokožku nebo časově náročnější ošetření.</strong></td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="btn-row reveal">
-            <a class="btn btn--solid" href="<?= e(url('rezervace')) ?>"><span>Rezervovat termín</span><?= icon('arrow', 18) ?></a>
-        </div>
+        <?php pedicure_compare(); ?>
     </div>
 </section>
 

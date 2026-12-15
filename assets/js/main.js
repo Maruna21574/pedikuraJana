@@ -525,7 +525,6 @@
       to: to.value.trim(),
       from: from.value.trim(),
       msg: msg.value.trim(),
-      form: checked('form').value,
     });
 
     const render = () => {
@@ -543,6 +542,7 @@
       const v = checked('occ').value;
       if (v) msg.value = v;
     };
+    if (msg.value) form.querySelector('input[name="occ"][value=""]').checked = true;
 
     let flipped = false;
     const flip = (back) => {
@@ -584,41 +584,14 @@
       });
     }
 
-    // odeslání
-    const summary = () => {
-      const t = data();
-      return [
-        'Dobrý den, mám zájem o dárkový poukaz:',
-        '',
-        `Hodnota: ${t.amount} Kč`,
-        `Pro koho: ${t.to || '(doplním)'}`,
-        t.from ? `Od koho: ${t.from}` : null,
-        `Věnování: ${t.msg || '-'}`,
-        `Vzhled: ${checked('theme').nextElementSibling.textContent}`,
-        `Forma: ${t.form}`,
-      ].filter((l) => l !== null).join('\n');
-    };
-    const valid = () => {
+    form.addEventListener('submit', (e) => {
       if (amount() < 100) {
+        e.preventDefault();
         status.textContent = 'Zadejte prosím hodnotu poukazu, alespoň 100 Kč.';
         (custom.offsetParent ? custom : form.querySelector('input[name="amt"]')).focus();
-        return false;
       }
-      return true;
-    };
-    q('[data-v-mail]').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!valid()) return;
-      location.href = `mailto:${root.dataset.mail}?subject=${encodeURIComponent('Dárkový poukaz')}&body=${encodeURIComponent(summary())}`;
-      status.textContent = `Otevírám e-mail s vaším návrhem. Pokud se nic neotevřelo, napište mi na ${root.dataset.mail}.`;
     });
-    q('[data-v-ig]').addEventListener('click', async () => {
-      if (!valid()) return;
-      let copied = false;
-      try { await navigator.clipboard.writeText(summary()); copied = true; } catch (_) { /* bez schránky */ }
-      window.open(root.dataset.ig, '_blank', 'noopener');
-      status.textContent = copied ? 'Text objednávky je zkopírovaný. Vložte ho do zprávy na Instagramu.' : 'Otevřel se Instagram. Napište mi prosím parametry poukazu.';
-    });
+    if (msg.value) form.querySelector('input[name="occ"][value=""]').checked = true;
 
     applyOccasion();
     render();

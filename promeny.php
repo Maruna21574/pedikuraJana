@@ -6,10 +6,11 @@ $page = [
     'path'  => 'promeny',
 ];
 require __DIR__ . '/inc/header.php';
+require __DIR__ . '/inc/gallery.php';
 
-page_head('Proměny', 'Před a *po*', 'Skutečné fotografie z mého salonu. Posuvníkem porovnejte stav před a po. Výsledek je vždy individuální a závisí na výchozím stavu.');
+page_head('Proměny', t('results.title'), t('results.lead'));
 
-$cats = ['vse' => 'Vše', 'paty' => 'Paty a chodidla', 'oka' => 'Kuří oka', 'nehty' => 'Nehty'];
+$cats = ['vse' => 'Vše'] + array_intersect_key($gallery_cats, array_flip(array_column($transformations, 'cat')));
 ?>
 
 <section class="block">
@@ -30,25 +31,8 @@ $cats = ['vse' => 'Vše', 'paty' => 'Paty a chodidla', 'oka' => 'Kuří oka', 'n
 
 <section class="block">
     <div class="wrap">
-        <h2 class="reveal h-sec">Zarůstající <em>nehty</em></h2>
-        <div class="collages">
-            <?php foreach ($collages as $c): ?>
-                <figure class="collage reveal" data-gallery>
-                    <a href="<?= e(img($c['img'])) ?>" class="mosaic__item" style="display:block"><img src="<?= e(img($c['img'])) ?>" alt="<?= e($c['title']) ?> – před a po" loading="lazy"></a>
-                    <figcaption><?= e($c['title']) ?><small>Nahoře před, dole po ošetření.</small></figcaption>
-                </figure>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<section class="block">
-    <div class="wrap">
-        <h2 class="reveal h-sec">Ukázky <em>z praxe</em></h2>
-        <div class="videos">
-            <div class="reveal"><?= video('priprava-leto-video', 'Příprava na léto') ?></div>
-            <div class="reveal"><?= video('paty-viedo', 'Ošetření pat') ?></div>
-            <div class="reveal"><?= video('nechty-video', 'Ošetření nehtů') ?></div>
+        <div class="btn-row reveal" style="justify-content:center;margin:0">
+            <a class="btn btn--solid" href="<?= e(url('galerie')) ?>"><span>Celá galerie a videa</span><?= icon('arrow', 18) ?></a>
         </div>
     </div>
 </section>

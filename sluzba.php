@@ -20,47 +20,7 @@ $page = [
 require __DIR__ . '/inc/header.php';
 
 $slug  = $cur;
-// Doplňující časté dotazy: u každé služby 2 specifické + 2 společné (z údajů uvedených na webu)
-$moreFaq = [
-    'pristrojova-pedikura' => [
-        ['Mohu přijít s gel lakem z jiného salonu?', 'Ano, gel lak šetrně odstraním. Cenu odstranění najdete v ceníku.'],
-        ['Je ošetření příjemné?', 'Pracuji šetrně a s jemnými brusnými nástavci. Pokud vám cokoli nebude příjemné, stačí mi říct a postup upravím.'],
-    ],
-    'gel-lak' => [
-        ['Kolik gel lak stojí?', 'K pedikúře 390 Kč, samostatně 750 Kč. Odstranění gel laku z jiného salonu je 150 Kč.'],
-        ['Jaké odstíny jsou k dispozici?', 'K dispozici je široká škála odstínů – od nenápadných nude tónů až po výrazné barvy.'],
-        ['Jak dlouho gel lak vydrží?', 'Díky vytvrzení v lampě vydrží nehty upravené po dlouhou dobu. Skutečná výdrž závisí na stavu nehtu a péči.'],
-    ],
-    'kuri-oka-otlaky' => [
-        ['Kolik ošetření kuřího oka stojí?', 'Ošetření kuřího oka je od 150 Kč podle rozsahu a náročnosti. Rozšířená pedikúra stojí 950 Kč.'],
-        ['Je ošetření šetrné?', 'Ano, pracuji šetrně a postup vždy přizpůsobuji stavu pokožky. Pokud vám cokoli nebude příjemné, dejte mi vědět.'],
-        ['Poradíte mi i s domácí péčí?', 'Ano, po ošetření vám doporučím vhodné přípravky, aby výsledek vydržel co nejdéle.'],
-    ],
-    'mykogen-podopharm' => [
-        ['Jaké přípravky používáte?', 'Pracuji s profesionální řadou PODOPHARM Therapy, která je určena k péči o problematické nehty a pokožku chodidel.'],
-        ['Jak vypadá první návštěva?', 'Nejprve zhodnotím stav nehtu a okolní pokožky, poté navrhnu ošetření i plán domácí péče na míru.'],
-        ['Kolik ošetření stojí?', 'Cenu a postup domluvíme po posouzení stavu.'],
-    ],
-    'ortonyxie' => [
-        ['Je ortonyxie chirurgický zákrok?', 'Ne. Ortonyxie je neinvazivní metoda, která zarůstající nehet šetrně vede do správného tvaru bez chirurgického zákroku.'],
-        ['Jaké možnosti ošetření nabízíte?', 'Tamponádu, tejpování, Sulci Protector, B/S sponu nebo drátovou sponu Naspan Platinium. Podle stavu nehtu zvolím nejvhodnější řešení.'],
-        ['Kolik ošetření stojí?', 'Tamponáda, tejpování nebo Sulci Protector k pedikúře 150 Kč, samostatné ošetření 350 Kč, B/S spona 600 Kč a drátová spona Naspan Platinium 900 Kč.'],
-    ],
-    'test-na-dermatofyty' => [
-        ['Jak test probíhá?', 'Šetrně odeberu vzorek z nehtu a rychlý test vyhodnotím na přítomnost dermatofytů. Podle výsledku vám doporučím další postup.'],
-        ['Kolik test stojí?', 'Cenu a postup domluvíme po posouzení stavu.'],
-        ['Co když je výsledek pozitivní?', 'Doporučím vám další postup a vhodnou péči. Při podezření na onemocnění je vždy vhodné konzultovat lékaře.'],
-    ],
-    'domaci-pece' => [
-        ['Jaké přípravky doporučujete?', 'V salonu pracuji s profesionální kosmetikou PODOPHARM Therapy – krémy, oleje a čističe vhodné i pro náročnou pokožku chodidel.'],
-        ['Jak často mám o chodidla pečovat doma?', 'Klíčová je pravidelnost. Jednoduchý režim domácí péče nastavíme společně podle stavu vaší pokožky a nehtů.'],
-    ],
-];
-$commonFaq = [
-    ['Jak se objednám?', 'Termín si můžete rezervovat přes formulář na webu, telefonicky nebo zprávou. Termín vám potvrdím telefonicky nebo zprávou.'],
-    ['Jak probíhá platba?', 'Platba probíhá v salonu. Aktuální ceny najdete v ceníku.'],
-];
-$faqAll = array_merge($s['faq'] ?? [], $moreFaq[$slug] ?? [], $commonFaq);
+$faqAll = $s['faq'] ?? [];
 
 $slugs = array_keys($services);
 $pos   = array_search($slug, $slugs, true);
@@ -99,6 +59,8 @@ $next  = $slugs[($pos + 1) % count($slugs)];
             <?php endforeach; ?>
         </div>
 
+        <?php if ($slug === 'pristrojova-pedikura') pedicure_compare(); ?>
+
         <?php if ($s['steps']): ?>
             <p class="d-kicker reveal">Postup</p>
             <h2 class="reveal">Co ošetření <em>zahrnuje</em></h2>
@@ -132,8 +94,8 @@ $next  = $slugs[($pos + 1) % count($slugs)];
             <p class="d-kicker reveal">Ukázka</p>
             <h2 class="reveal">Video</h2>
             <div class="videos reveal">
-                <?= video($s['video'][0], $s['video'][1]) ?>
-                <?php if (!empty($s['video2'])) echo video($s['video2'][0], $s['video2'][1]); ?>
+                <?= video($s['video'][0], $s['video'][1], $s['video'][2] ?? '') ?>
+                <?php if (!empty($s['video2'])) echo video($s['video2'][0], $s['video2'][1], $s['video2'][2] ?? ''); ?>
             </div>
         <?php endif; ?>
 

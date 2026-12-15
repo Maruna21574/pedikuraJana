@@ -1,47 +1,60 @@
 <?php
 $page = [
     'title' => 'Galerie',
-    'desc'  => 'Fotogalerie salonu JANA – Přístrojová pedikúra v Litvínově: salon, pedikúra a gel lak, paty, kuří oka, nehty, zarůstající nehty, přípravky a videa.',
+    'desc'  => 'Fotogalerie salonu JANA – Přístrojová pedikúra v Litvínově: paty a chodidla před a po, nehty, zarůstající nehty, pedikúra s gel lakem, videa z ošetření.',
     'nav'   => 'galerie',
     'path'  => 'galerie',
 ];
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/gallery.php';
 
-page_head('Galerie', 'Naše *galerie*', 'Fotografie ze salonu a z ošetření podle témat. Kliknutím na fotku ji zvětšíte.');
+page_head('Galerie', t('gallery.title'), t('gallery.lead'));
 
-$total = 0;
-$sets  = [];
-foreach ($gallery_cats as $slug => [$label, $folders]) {
-    $items = gallery_items($folders);
-    $sets[$slug] = [$label, $items];
-    $total += count($items);
-}
+$used = array_unique(array_column($gallery_cases, 'cat'));
+$shots = static function (array $files, string $title, string $tag): void {
+    foreach ($files as $f): ?>
+        <a class="case__shot" href="<?= e(img($f)) ?>">
+            <img src="<?= e(thumb($f)) ?>" alt="<?= e($title . ($tag ? ' – ' . mb_strtolower($tag) : '')) ?>" loading="lazy">
+            <?php if ($tag): ?><span class="case__tag case__tag--<?= $tag === 'Po' ? 'po' : 'pred' ?>"><?= e($tag) ?></span><?php endif; ?>
+        </a>
+    <?php endforeach;
+};
 ?>
 
 <section class="block">
     <div class="wrap">
         <div class="tabs reveal" role="tablist" aria-label="Kategorie galerie">
             <button type="button" class="tabs__btn is-active" data-filter="vse">Vše</button>
-            <?php foreach ($sets as $slug => [$label, $items]): if (!$items) continue; ?>
+            <?php foreach ($gallery_cats as $slug => $label): if (!in_array($slug, $used, true)) continue; ?>
                 <button type="button" class="tabs__btn" data-filter="<?= e($slug) ?>"><?= e($label) ?></button>
             <?php endforeach; ?>
-            <button type="button" class="tabs__btn" data-filter="videa">Videa</button>
         </div>
 
-        <div class="masonry" data-gallery>
-            <?php foreach ($sets as $slug => [$label, $items]): foreach ($items as $it): ?>
-                <a class="masonry__item" data-cat="<?= e($slug) ?>" href="<?= e(img($it['src'])) ?>">
-                    <img src="<?= e(img($it['thumb'])) ?>" alt="<?= e($label) ?>" loading="lazy">
-                    <?php if ($it['tag']): ?><span class="masonry__tag masonry__tag--<?= $it['tag'] === 'Po' ? 'po' : 'pred' ?>"><?= e($it['tag']) ?></span><?php endif; ?>
-                    <span class="masonry__cap"><?= e($label) ?></span>
-                </a>
-            <?php endforeach; endforeach; ?>
-        </div>
-
-        <div class="videos videos--gal" data-videos>
-            <?php foreach ($gallery_videos as [$file, $cap]): ?>
-                <div data-cat="videa"><?= video($file, $cap) ?></div>
+        <div class="cases">
+            <?php foreach ($gallery_cases as $c):
+                $pair = $c['before'] && $c['after']; ?>
+                <article class="case<?= $pair ? '' : ' case--plain' ?>" data-cat="<?= e($c['cat']) ?>">
+                    <header class="case__head">
+                        <small><?= e($gallery_cats[$c['cat']] ?? '') ?></small>
+                        <h2><?= e($c['title']) ?></h2>
+                    </header>
+                    <div data-gallery>
+                        <?php if ($c['before'] || $c['after']): ?>
+                            <div class="case__pair<?= $pair ? '' : ' case__pair--one' ?>">
+                                <?php if ($c['before']): ?><div class="case__col"><?php $shots($c['before'], $c['title'], 'Před'); ?></div><?php endif; ?>
+                                <?php if ($c['after']): ?><div class="case__col"><?php $shots($c['after'], $c['title'], 'Po'); ?></div><?php endif; ?>
+                            </div>
+                        <?php endif; ?>
+                        <?php if ($c['photos']): ?>
+                            <div class="case__photos"><?php $shots($c['photos'], $c['title'], ''); ?></div>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($c['videos']): ?>
+                        <div class="case__videos">
+                            <?php foreach ($c['videos'] as $v) echo video($v['src'], $v['title'], $v['poster'] ?? ''); ?>
+                        </div>
+                    <?php endif; ?>
+                </article>
             <?php endforeach; ?>
         </div>
     </div>

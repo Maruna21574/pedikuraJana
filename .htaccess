@@ -4,6 +4,17 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Produkční doména: vždy https://pedikurajana.com (bez www)
+    RewriteCond %{HTTP_HOST} ^www\.pedikurajana\.com$ [NC]
+    RewriteRule ^ https://pedikurajana.com%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTP_HOST} ^pedikurajana\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://pedikurajana.com%{REQUEST_URI} [R=301,L]
+
+    # Složka s daty (rezervace, hesla) není z webu přístupná
+    RewriteRule ^data(/|$) - [F]
+
     # Detail služby: /sluzby/gel-lak -> sluzba.php?s=gel-lak
     RewriteRule ^sluzby/([a-z0-9-]+)/?$ sluzba.php?s=$1 [L,QSA]
 

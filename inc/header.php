@@ -6,12 +6,13 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/data.php';
 require_once __DIR__ . '/components.php';
+require_once __DIR__ . '/seo.php';
 
-$page      = $page ?? [];
+$page      = seo_apply($page ?? []);
 $title     = empty($page['title']) ? SITE_NAME . ' | Litvínov' : $page['title'] . ' | ' . SITE_SHORT;
 $desc      = $page['desc'] ?? 'Přístrojová pedikúra v Litvínově zaměřená na čistou a precizní práci, hygienu a pohodlí klienta. Každému ošetření věnuji dostatek času a důraz na detail.';
 $canonical = site_url() . '/' . ltrim($page['path'] ?? '', '/');
-$ogImage   = site_url() . '/assets/img/og-image.jpg';
+$ogImage   = $page['og'];
 $nav       = $page['nav'] ?? '';
 
 /**
@@ -49,7 +50,11 @@ $schema = [
         'addressCountry'  => 'CZ',
     ],
     'sameAs'      => [FACEBOOK, INSTAGRAM],
+    'email'       => EMAIL,
+    'geo'         => ['@type' => 'GeoCoordinates', 'latitude' => MAP_LAT, 'longitude' => MAP_LNG],
+    'areaServed'  => ['Litvínov', 'Most'],
     'priceRange'  => '150–950 Kč',
+    'potentialAction' => ['@type' => 'ReserveAction', 'target' => site_url() . '/rezervace'],
 ];
 ?>
 <!DOCTYPE html>
@@ -59,6 +64,7 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title) ?></title>
     <meta name="description" content="<?= e($desc) ?>">
+    <?php if ($page['keywords'] !== ''): ?><meta name="keywords" content="<?= e($page['keywords']) ?>"><?php endif; ?>
     <meta name="theme-color" content="#FAF8F5">
     <?php if (!empty($page['noindex'])): ?><meta name="robots" content="noindex"><?php endif; ?>
     <link rel="canonical" href="<?= e($canonical) ?>">
@@ -73,6 +79,8 @@ $schema = [
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($title) ?>">
+    <meta name="twitter:description" content="<?= e($desc) ?>">
     <meta name="twitter:image" content="<?= e($ogImage) ?>">
 
     <link rel="icon" href="<?= e(asset('img/favicon.png')) ?>" type="image/png">
@@ -81,6 +89,7 @@ $schema = [
     <link rel="preload" href="<?= e(asset('fonts/libre-caslon-normal-400-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= e(asset('fonts/inter-normal-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('css/main.css?v=' . ASSET_VER)) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/app.css?v=' . ASSET_VER)) ?>">
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 </head>
 <body class="page-<?= e($nav ?: 'default') ?>">

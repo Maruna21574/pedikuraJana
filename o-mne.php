@@ -7,20 +7,22 @@ $page = [
 ];
 require __DIR__ . '/inc/header.php';
 
-page_head('O mně', 'Jmenuji se *Jana*', 'Pedikúra je pro mě řemeslo, kterému se věnuji s pokorou, přesností a láskou k detailu.');
+page_head('O mně', t('about.title'), t('about.lead'));
+$paras = static function (string $txt): string {
+    $out = '';
+    foreach (preg_split('/\n\s*\n/', trim(str_replace("\r\n", "\n", $txt))) as $p) $out .= '<p>' . nl2br(e(trim($p)), false) . '</p>';
+    return $out;
+};
 ?>
 
 <section class="block">
     <div class="wrap split">
-        <div class="split__media wipe"><img src="<?= e(img('priestory/priestor.jpg')) ?>" alt="Salon JANA – Přístrojová pedikúra" loading="lazy"></div>
+        <div class="split__media wipe"><img src="<?= e(img(t('about.img1'))) ?>" alt="Salon JANA – Přístrojová pedikúra" loading="lazy"></div>
         <div class="reveal">
-            <h2 class="">Čistá práce, hygiena a <em>pohodlí</em></h2>
-            <p>Přístrojová pedikúra v Litvínově je zaměřená na čistou a precizní práci, hygienu a pohodlí klienta. Každému ošetření věnuji dostatek času a důraz na detail.</p>
+            <h2><?= em(t('about.h1')) ?></h2>
+            <?= $paras(t('about.text1')) ?>
             <ul class="ticks">
-                <li>Sterilizované nástroje a jednorázové brusné nástavce.</li>
-                <li>Individuální přístup a klidná atmosféra.</li>
-                <li>Profesionální kosmetika PODOPHARM Therapy.</li>
-                <li>Průběžné vzdělávání v oboru.</li>
+                <?php foreach (array_filter(array_map('trim', explode("\n", t('about.list')))) as $li): ?><li><?= e($li) ?></li><?php endforeach; ?>
             </ul>
         </div>
     </div>
@@ -31,12 +33,13 @@ page_head('O mně', 'Jmenuji se *Jana*', 'Pedikúra je pro mě řemeslo, kterém
         <div class="cert reveal">
             <div class="cert__text">
                 <p class="label">Vzdělávání</p>
-                <h2>Certifikáty a <em>semináře</em></h2>
-                <p>Absolvovala jsem odborný seminář Gehwol Academy zaměřený na ošetření zarostlého nehtu pomocí nehtových spon Naspan®-Platinium a GTO.</p>
+                <h2><?= em(t('about.cert')) ?></h2>
+                <?= $paras(t('about.cert_txt')) ?>
             </div>
             <div class="cert__pics" data-gallery>
-                <a href="<?= e(img('certifikaty/nechtove-spony.jpg')) ?>"><img src="<?= e(img('certifikaty/nechtove-spony.jpg')) ?>" alt="Osvědčení Gehwol Academy – nehtové spony Naspan Platinium a GTO" loading="lazy"></a>
-                <a href="<?= e(img('certifikaty/zarustajuc-nechet.jpg')) ?>"><img src="<?= e(img('certifikaty/zarustajuc-nechet.jpg')) ?>" alt="Osvědčení o absolvování semináře – zarůstající nehet" loading="lazy"></a>
+                <?php foreach (['about.cert_img1', 'about.cert_img2'] as $k): ?>
+                    <a href="<?= e(img(t($k))) ?>"><img src="<?= e(img(t($k))) ?>" alt="Osvědčení o absolvování odborného semináře" loading="lazy"></a>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>
@@ -44,10 +47,10 @@ page_head('O mně', 'Jmenuji se *Jana*', 'Pedikúra je pro mě řemeslo, kterém
 
 <section class="block">
     <div class="wrap split split--rev">
-        <div class="split__media wipe"><img src="<?= e(img('kozmetika/produkty.jpg')) ?>" alt="Profesionální kosmetika PODOPHARM Therapy" loading="lazy"></div>
+        <div class="split__media wipe"><img src="<?= e(img(t('about.img2'))) ?>" alt="Profesionální kosmetika PODOPHARM Therapy" loading="lazy"></div>
         <div class="reveal">
-            <h2 class="">PODOPHARM <em>Therapy</em></h2>
-            <p>V salonu pracuji s kosmetikou určenou i pro náročnou pokožku chodidel a problematické nehty. Podle stavu vašich chodidel vám doporučím vhodnou domácí péči.</p>
+            <h2><?= em(t('about.h2')) ?></h2>
+            <?= $paras(t('about.text2')) ?>
             <a class="link" href="<?= e(url('sluzby/domaci-pece')) ?>"><span>Domácí péče</span><?= icon('arrow', 18) ?></a>
         </div>
     </div>

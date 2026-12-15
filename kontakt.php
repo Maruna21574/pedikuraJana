@@ -1,42 +1,18 @@
 <?php
-require_once __DIR__ . '/inc/config.php';
 require_once __DIR__ . '/inc/data.php';
+require_once __DIR__ . '/inc/mail.php';
+require_once __DIR__ . '/inc/antispam.php';
 
-session_start();
-
-if (!function_exists('clean')) {
-    /** Očistí vstup od značek a nadbytečných mezer. */
-    function clean(string $v, int $max): string
-    {
-        $v = trim(strip_tags($v));
-        $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', $v);
-        return mb_substr($v, 0, $max);
-    }
-}
-
+session_boot();
 $errors = [];
 $old = ['jmeno' => '', 'kontakt' => '', 'zprava' => '', 'souhlas' => ''];
 
-if (empty($_SESSION['kon_token'])) {
-    $_SESSION['kon_token'] = bin2hex(random_bytes(16));
-}
-$_SESSION['kon_start'] = $_SESSION['kon_start'] ?? time();
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($old as $k => $_) {
-        $old[$k] = clean((string) ($_POST[$k] ?? ''), $k === 'zprava' ? 2000 : 120);
+        $old[$k] = clean(is_string($_POST[$k] ?? null) ? $_POST[$k] : '', $k === 'zprava' ? 2000 : 120);
     }
 
-    if (!hash_equals($_SESSION['kon_token'], (string) ($_POST['token'] ?? ''))) {
-        $errors['obecna'] = 'Platnost formuláře vypršela. Zkuste to prosím znovu.';
-    }
-    if (!empty($_POST['web']) || time() - ($_SESSION['kon_start'] ?? 0) < 3) {
-        $errors['obecna'] = 'Odeslání se nezdařilo, zkuste to prosím znovu.';
-    }
-    if (time() - ($_SESSION['kon_last'] ?? 0) < 30) {
-        $errors['obecna'] = 'Zpráva byla právě odeslána. Počkejte prosím chvíli.';
-    }
-
+    if ($err = spam_check('kontakt', $old['jmeno'] . ' ' . $old['zprava'])) $errors['obecna'] = $err;
     if (mb_strlen($old['jmeno']) < 2) $errors['jmeno'] = 'Napište prosím své jméno.';
     $isMail  = filter_var($old['kontakt'], FILTER_VALIDATE_EMAIL);
     $isPhone = preg_match('/^\+?[0-9 ()\/-]{9,20}$/', $old['kontakt']);
@@ -45,37 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($old['souhlas'] !== '1') $errors['souhlas'] = 'Pro odeslání je nutný souhlas se zpracováním údajů.';
 
     if (!$errors) {
-        $body = "Nová zpráva z kontaktního formuláře\n\n"
-              . "Jméno: {$old['jmeno']}\nKontakt: {$old['kontakt']}\n\nZpráva:\n{$old['zprava']}\n\n"
-              . "Odesláno: " . date('j. n. Y H:i') . "\n";
-
-        $ok = false;
-        if (RESERVATION_EMAIL !== '') {
-            $host = preg_replace('/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
-            $headers = [
-                'From: Web ' . SITE_SHORT . ' <no-reply@' . $host . '>',
-                'MIME-Version: 1.0',
-                'Content-Type: text/plain; charset=UTF-8',
-            ];
-            if ($isMail) $headers[] = 'Reply-To: ' . str_replace(["\r", "\n"], '', $old['kontakt']);
-            $subject = '=?UTF-8?B?' . base64_encode('Nová zpráva z webu: ' . $old['jmeno']) . '?=';
-            $ok = @mail(RESERVATION_EMAIL, $subject, $body, implode("\r\n", $headers));
-        }
-        $dir = __DIR__ . '/data';
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0755, true);
-            @file_put_contents($dir . '/.htaccess', "Require all denied\n");
-        }
-        $saved = @file_put_contents($dir . '/zpravy.log', str_repeat('=', 40) . "\n" . $body . "\n", FILE_APPEND | LOCK_EX) !== false;
-
-        if ($ok || $saved) {
-            $_SESSION['kon_last'] = time();
-            $_SESSION['kon_ok']   = $old['jmeno'];
-            unset($_SESSION['kon_start']);
-            header('Location: ' . url('kontakt') . '?odeslano=1#formular');
-            exit;
-        }
-        $errors['obecna'] = 'Zprávu se nepodařilo odeslat. Zavolejte prosím na ' . PHONE . '.';
+        db()->prepare('INSERT INTO messages (name, contact, body, created_at) VALUES (?,?,?,?)')
+            ->execute([$old['jmeno'], $old['kontakt'], $old['zprava'], date('Y-m-d H:i:s')]);
+        spam_done('kontakt');
+        send_template('contact_admin', mail_settings()['notify_to'], ['jmeno' => $old['jmeno']],
+            ['Jméno' => $old['jmeno'], 'Kontakt' => $old['kontakt'], 'Zpráva' => $old['zprava']],
+            ['Otevřít v adminu', site_url() . '/admin/?p=zpravy'], $isMail ? $old['kontakt'] : '');
+        // Potvrzení pisateli neobsahuje nic z formuláře, aby přes něj nešlo rozesílat vlastní texty cizím lidem.
+        if ($isMail) send_template('contact_client', $old['kontakt'], ['jmeno' => '']);
+        $_SESSION['kon_ok'] = $old['jmeno'];
+        header('Location: ' . url('kontakt') . '?odeslano=1#formular');
+        exit;
     }
 }
 
@@ -87,14 +43,14 @@ if (isset($_GET['odeslano']) && !empty($_SESSION['kon_ok'])) {
 
 $page = [
     'title' => 'Kontakt a objednání',
-    'desc'  => 'Objednejte se na přístrojovou pedikúru v Litvínově: telefon +420 736 247 851, Náměstí Míru 336, Litvínov. Kontaktní formulář a rezervace online.',
+    'desc'  => 'Objednejte se na přístrojovou pedikúru v Litvínově: telefon ' . PHONE . ', ' . ADDRESS_1 . ', Litvínov. Kontaktní formulář a rezervace online.',
     'nav'   => 'kontakt',
     'path'  => 'kontakt',
     'nocta' => true,
 ];
 require __DIR__ . '/inc/header.php';
 
-page_head('Kontakt', 'Pojďme se domluvit', 'Objednat se můžete online, telefonicky, zprávou přes formulář nebo na sociálních sítích.');
+page_head('Kontakt', t('contact.title'), t('contact.lead'));
 $mapSrc = 'https://maps.google.com/maps?q=' . MAP_LAT . ',' . MAP_LNG . '&hl=cs&z=17&output=embed';
 
 $err = static fn (string $k): string => isset($errors[$k]) ? '<span class="field__err" role="alert">' . e($errors[$k]) . '</span>' : '';
@@ -146,8 +102,7 @@ $has = static fn (string $k): string => isset($errors[$k]) ? ' has-error' : '';
                 <?php else: ?>
                     <form method="post" action="<?= e(url('kontakt')) ?>#formular" novalidate>
                         <?php if (!empty($errors['obecna'])): ?><p class="form-alert" role="alert"><?= e($errors['obecna']) ?></p><?php endif; ?>
-                        <input type="hidden" name="token" value="<?= e($_SESSION['kon_token']) ?>">
-                        <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+                        <?= spam_fields('kontakt') ?>
 
                         <div class="field-row">
                             <div class="field<?= $has('jmeno') ?>">
@@ -186,7 +141,7 @@ $has = static fn (string $k): string => isset($errors[$k]) ? ' has-error' : '';
             <div class="kt__book reveal">
                 <span class="kt__ico kt__ico--light"><?= icon('clock', 24) ?></span>
                 <h2>Raději <em>online?</em></h2>
-                <p>Vyberte službu a preferovaný den, termín vám potvrdím telefonicky nebo zprávou.</p>
+                <p>Vyberte si služby a volný termín, potvrzení vám přijde e-mailem.</p>
                 <a class="btn btn--light" href="<?= e(url('rezervace')) ?>"><span>Rezervovat termín</span><?= icon('arrow', 18) ?></a>
             </div>
 

@@ -30,13 +30,19 @@ function compare(string $before, string $after, string $title, ?int $n = null): 
     return (string) ob_get_clean();
 }
 
-/** Video s plakátem; stahuje se až po kliknutí. */
-function video(string $name, string $caption = ''): string
+/**
+ * Video s plakátem; stahuje se až po kliknutí.
+ * $name: název souboru bez přípony (assets/video/<name>.mp4) nebo celý název v assets/video (uploads/x.mp4).
+ */
+function video(string $name, string $caption = '', string $poster = ''): string
 {
+    $src = str_ends_with($name, '.mp4') ? $name : $name . '.mp4';
+    if ($poster === '') $poster = basename($src, '.mp4') . '-poster.jpg';
+    $hasPoster = is_file(dirname(__DIR__) . '/assets/img/' . $poster);
     ob_start(); ?>
     <figure class="video">
-        <div class="video__frame" data-video data-src="<?= e(asset('video/' . $name . '.mp4')) ?>">
-            <img src="<?= e(img($name . '-poster.jpg')) ?>" alt="<?= e($caption) ?>" loading="lazy">
+        <div class="video__frame" data-video data-src="<?= e(asset('video/' . $src)) ?>">
+            <?php if ($hasPoster): ?><img src="<?= e(img($poster)) ?>" alt="<?= e($caption) ?>" loading="lazy"><?php endif; ?>
             <button class="video__play" type="button" aria-label="Přehrát video: <?= e($caption) ?>"><span></span></button>
         </div>
         <?php if ($caption): ?><figcaption><?= e($caption) ?></figcaption><?php endif; ?>
@@ -44,6 +50,46 @@ function video(string $name, string $caption = ''): string
     <?php
     return (string) ob_get_clean();
 }
+
+/** Porovnání základní a rozšířené pedikúry. Texty se mění v adminu. */
+function pedicure_compare(bool $full = true): void
+{
+    $rows = [['nails', 'sparkle'], ['skin', 'foot'], ['oil', 'drop'], ['end', 'heart']]; ?>
+    <div class="pvs<?= $full ? ' reveal' : ' pvs--mini' ?>">
+        <?php if ($full): ?>
+            <div class="pvs__head">
+                <h2><?= em(t('vs.title')) ?></h2>
+                <p><?= e(t('vs.sub')) ?></p>
+            </div>
+        <?php endif; ?>
+        <div class="pvs__cols">
+            <?php foreach (['a' => 'foot', 'b' => 'sparkle'] as $k => $ic): ?>
+                <div class="pvs__col">
+                    <span class="pvs__seal"><?= icon($ic, 38) ?></span>
+                    <h3><?= e(t("vs.{$k}_name")) ?></h3>
+                    <p class="pvs__lead"><?= e(t("vs.{$k}_lead")) ?></p>
+                    <ul>
+                        <?php foreach ($rows as [$row, $ri]): ?>
+                            <li><span class="pvs__ico"><?= icon($ri, 22) ?></span><span><?= e(t("vs.{$k}_{$row}")) ?></span></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <div class="pvs__for">
+                        <?= icon('heart', 24) ?>
+                        <strong>Vhodné pro</strong>
+                        <p><?= e(t("vs.{$k}_for")) ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <?php if ($full): ?>
+            <div class="pvs__trio">
+                <?php foreach ([1 => 'sparkle', 2 => 'shield', 3 => 'heart'] as $n => $ic): ?>
+                    <div><span class="pvs__ico"><?= icon($ic, 24) ?></span><strong><?= e(t("vs.t$n")) ?></strong><small><?= e(t("vs.t{$n}_txt")) ?></small></div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+<?php }
 
 /** Hlavička podstránky s fotkou na pozadí (cesta v assets/img). */
 function page_head(string $label, string $title, string $lead = '', string $bg = 'priestory/priestor.jpg'): void

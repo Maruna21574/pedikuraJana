@@ -7,7 +7,7 @@ $page = [
 ];
 require __DIR__ . '/inc/header.php';
 
-page_head('Služby', 'Péče o *chodidla* a nehty', 'Každé ošetření přizpůsobuji aktuálnímu stavu vašich chodidel a nehtů. Vyberte si službu, nebo se mi ozvěte a společně najdeme tu správnou.');
+page_head('Služby', t('services.title'), t('services.lead'));
 ?>
 
 <section class="block">

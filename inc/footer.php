@@ -5,8 +5,8 @@
     <div class="wrap">
         <div class="cta__box reveal">
             <div>
-                <h2>Dopřejte svým chodidlům chvíli péče</h2>
-                <p>Stačí zavolat nebo napsat zprávu. Ráda vám najdu vhodný termín.</p>
+                <h2><?= e(t('cta.title')) ?></h2>
+                <p><?= e(t('cta.text')) ?></p>
             </div>
             <div class="cta__actions">
                 <a class="btn btn--light" href="<?= e(url('rezervace')) ?>"><span>Rezervovat termín</span><?= icon('arrow', 18) ?></a>
@@ -24,7 +24,7 @@
                 <a href="<?= e(url('')) ?>" class="ft__logo" aria-label="<?= e(SITE_NAME) ?>">
                     <img src="<?= e(img('logo/logo.jpg')) ?>" alt="JANA – Přístrojová pedikúra" width="72" height="72" loading="lazy">
                 </a>
-                <p class="ft__claim">Chodidla v dobrých <em>rukou.</em></p>
+                <p class="ft__claim"><?= em(t('footer.claim')) ?></p>
             </div>
 
             <div class="ft__contact">

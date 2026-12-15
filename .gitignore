@@ -1,1 +1,12 @@
 node_modules/
+
+# Údaje webu: rezervace, klientky, heslo do adminu, nastavení. Nikdy do gitu (repozitář je veřejný).
+/data/*
+!/data/.htaccess
+
+# Soubory nahrané přes admin
+/assets/img/uploads/*
+!/assets/img/uploads/.htaccess
+/assets/img/thumbs/uploads/
+/assets/video/uploads/*
+!/assets/video/uploads/.htaccess

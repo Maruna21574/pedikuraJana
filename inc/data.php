@@ -1,7 +1,8 @@
 <?php
 /**
- * Obsah webu: služby, proměny, ceník.
+ * Obsah webu: služby a ceník. Výchozí hodnoty; vše se dá změnit v adminu.
  */
+require_once __DIR__ . '/config.php';
 
 $services = [
     'pristrojova-pedikura' => [
@@ -198,53 +199,76 @@ $services = [
     ],
 ];
 
-/** Dvojice „před / po“ pro stránku Proměny. */
-$transformations = [
-    ['cat' => 'paty',  'title' => 'Popraskané paty',              'before' => 'paty1/pred-pata.jpg',                'after' => 'paty1/po-pata.jpg'],
-    ['cat' => 'paty',  'title' => 'Suchá a zrohovatělá pata',     'before' => 'paty2/pata-pred.jpg',                'after' => 'paty2/pata-po.jpg'],
-    ['cat' => 'paty',  'title' => 'Praskliny na patě',            'before' => 'popraskane-paty/pred.jpg',           'after' => 'popraskane-paty/po.jpg'],
-    ['cat' => 'paty',  'title' => 'Výrazně zrohovatělé chodidlo', 'before' => 'nohy-extrem/pred.jpg',               'after' => 'nohy-extrem/po1.jpg'],
-    ['cat' => 'paty',  'title' => 'Náročné ošetření chodidla',    'before' => 'nohy-extrem/pred1.jpg',              'after' => 'nohy-extrem/po2.jpg'],
-    ['cat' => 'paty',  'title' => 'Zrohovatělá pata',             'before' => 'nohy-extrem/pred2.jpg',              'after' => 'nohy-extrem/po3.jpg'],
-    ['cat' => 'paty',  'title' => 'Epidermolytická ichtyóza',     'before' => 'epidermolyticka-ichtyoza/pred.jpg',  'after' => 'epidermolyticka-ichtyoza/po.jpg'],
-    ['cat' => 'oka',   'title' => 'Kuří oko',                     'before' => 'kurieoko/pred.jpg',                  'after' => 'kurieoko/po.jpg'],
-    ['cat' => 'nehty', 'title' => 'Problematické nehty',          'before' => 'nechty-porovnanie/pred1.jpg',        'after' => 'nechty-porovnanie/po1.jpg'],
-    ['cat' => 'nehty', 'title' => 'Ošetření nehtů PODOPHARM',     'before' => 'nechty-porovnanie/pred2.jpg',        'after' => 'nechty-porovnanie/po2.jpg'],
-    ['cat' => 'nehty', 'title' => 'Onycholýza',                   'before' => 'onycholyza/pred.jpg',                'after' => 'onycholyza/po.jpg'],
-    ['cat' => 'nehty', 'title' => 'Onycholýza – regenerace',      'before' => 'onycholyza/pred1.jpg',               'after' => 'onycholyza/po2.jpg'],
-    ['cat' => 'nehty', 'title' => 'Zarůstající nehet',            'before' => 'nechet-chirurgia/pred.jpg',          'after' => 'nechet-chirurgia/po.jpg'],
-];
+[$__more, $__common] = require __DIR__ . '/faq.php';
+foreach ($services as $__slug => $__svc) {
+    $services[$__slug]['faq'] = array_merge($__svc['faq'] ?? [], $__more[$__slug] ?? [], $__common);
+}
+unset($__more, $__common, $__slug, $__svc);
+
+/** Služby upravené v adminu mají přednost. */
+$services = content('services', $services);
+
 /**
- * Recenze z Googlu. POZOR: zatím zástupné texty, před spuštěním je nahraďte skutečnými recenzemi (jméno, text, počet hvězdiček).
+ * Recenze z Googlu (přidávají se v adminu). Dokud žádné nejsou, sekce se na webu nezobrazuje.
  */
-$reviews = [
-    ['name' => 'Jméno klientky', 'when' => 'před měsícem', 'stars' => 5, 'text' => 'Zde bude text skutečné recenze z Googlu.'],
-    ['name' => 'Jméno klientky', 'when' => 'před 2 měsíci', 'stars' => 5, 'text' => 'Zde bude text skutečné recenze z Googlu.'],
-    ['name' => 'Jméno klientky', 'when' => 'před 3 měsíci', 'stars' => 5, 'text' => 'Zde bude text skutečné recenze z Googlu.'],
-    ['name' => 'Jméno klientky', 'when' => 'před půl rokem', 'stars' => 5, 'text' => 'Zde bude text skutečné recenze z Googlu.'],
-];
+$reviews = content('reviews', []);
 
-/** Hotové koláže před/po (jeden obrázek). */
-$collages = [
-    ['title' => 'Tejpování zarůstajícího nehtu',  'img' => 'tejpovanie/1.jpg'],
-    ['title' => 'Drátová spona Naspan Platinium', 'img' => 'dratova-spona/dratova-spona.jpg'],
+/**
+ * Ceník = zároveň položky, které si lze naklikat v rezervaci.
+ * price: částka v Kč (0 = dle domluvy), from: cena „od“, minutes: délka v minutách,
+ * list: zobrazit v ceníku, book: nabízet v online rezervaci.
+ */
+$price_items_default = [
+    ['id' => 'pedikura',            'group' => 'main',    'name' => 'Přístrojová pedikúra',               'note' => 'Pravidelná péče o chodidla a nehty.',          'price' => 750, 'from' => false, 'minutes' => 60,  'service' => 'pristrojova-pedikura', 'list' => true, 'book' => true],
+    ['id' => 'pedikura-rozsirena',  'group' => 'main',    'name' => 'Přístrojová pedikúra rozšířená',      'note' => 'Pro více zatížená chodidla a náročnější péči.', 'price' => 950, 'from' => false, 'minutes' => 90,  'service' => 'pristrojova-pedikura', 'list' => true, 'book' => true],
+    ['id' => 'gel-lak',             'group' => 'main',    'name' => 'Gel lak k pedikúře',                 'note' => 'Barevná úprava nehtů.',                        'price' => 390, 'from' => false, 'minutes' => 30,  'service' => 'gel-lak',              'list' => true, 'book' => true],
+    ['id' => 'gel-lak-samostatne',  'group' => 'main',    'name' => 'Aplikace gel laku bez pedikúry',     'note' => 'Samostatná úprava nehtů.',                     'price' => 750, 'from' => false, 'minutes' => 60,  'service' => 'gel-lak',              'list' => true, 'book' => true],
+    ['id' => 'odstraneni',          'group' => 'main',    'name' => 'Odstranění gel laku z jiného salonu', 'note' => 'Šetrné odstranění materiálu.',                'price' => 150, 'from' => false, 'minutes' => 15,  'service' => 'gel-lak',              'list' => true, 'book' => true],
+    ['id' => 'tamponada',           'group' => 'special', 'name' => 'Tamponáda, tejpování nebo Sulci Protector k pedikúře', 'note' => 'Ošetření zarůstajícího nehtu', 'price' => 150, 'from' => false, 'minutes' => 15, 'service' => 'ortonyxie',           'list' => true, 'book' => true],
+    ['id' => 'zarustajici',         'group' => 'special', 'name' => 'Samostatné ošetření zarůstajícího nehtu', 'note' => 'Bez pedikúry',                             'price' => 350, 'from' => false, 'minutes' => 30,  'service' => 'ortonyxie',            'list' => true, 'book' => true],
+    ['id' => 'bs-spona',            'group' => 'special', 'name' => 'Aplikace B/S spony (1 ks)',          'note' => '',                                             'price' => 600, 'from' => false, 'minutes' => 30,  'service' => 'ortonyxie',            'list' => true, 'book' => true],
+    ['id' => 'naspan',              'group' => 'special', 'name' => 'Drátová spona Naspan Platinium (1 ks)', 'note' => '',                                          'price' => 900, 'from' => false, 'minutes' => 45,  'service' => 'ortonyxie',            'list' => true, 'book' => true],
+    ['id' => 'kuri-oko',            'group' => 'special', 'name' => 'Ošetření kuřího oka',                'note' => '',                                             'price' => 150, 'from' => true,  'minutes' => 15,  'service' => 'kuri-oka-otlaky',      'list' => true, 'book' => true],
+    ['id' => 'mykogen',             'group' => 'special', 'name' => 'Mykogen PODOPHARM',                  'note' => 'Cenu domluvíme po posouzení stavu.',           'price' => 0,   'from' => false, 'minutes' => 30,  'service' => 'mykogen-podopharm',    'list' => false, 'book' => true],
+    ['id' => 'test-dermatofyty',    'group' => 'special', 'name' => 'Test na dermatofyty (mykózu nehtů)', 'note' => 'Cenu domluvíme po posouzení stavu.',           'price' => 0,   'from' => false, 'minutes' => 30,  'service' => 'test-na-dermatofyty',  'list' => false, 'book' => true],
 ];
+$price_items = content('prices', $price_items_default);
 
-$price_main = [
-    ['Přístrojová pedikúra', 'Pravidelná péče o chodidla a nehty.', '750 Kč', 'sluzby/pristrojova-pedikura'],
-    ['Přístrojová pedikúra rozšířená', 'Pro více zatížená chodidla a náročnější péči.', '950 Kč', 'sluzby/pristrojova-pedikura'],
-    ['Gel lak k pedikúře', 'Barevná úprava nehtů.', '390 Kč', 'sluzby/gel-lak'],
-    ['Aplikace gel laku bez pedikúry', 'Samostatná úprava nehtů.', '750 Kč', 'sluzby/gel-lak'],
-    ['Odstranění gel laku z jiného salonu', 'Šetrné odstranění materiálu.', '150 Kč', 'sluzby/gel-lak'],
-];
+function price_label(array $it): string
+{
+    if ((int) $it['price'] <= 0) return 'dle domluvy';
+    return (!empty($it['from']) ? 'od ' : '') . number_format((int) $it['price'], 0, ',', ' ') . ' Kč';
+}
 
-$price_special = [
-    ['Tamponáda, tejpování nebo Sulci Protector k pedikúře', 'Ošetření zarůstajícího nehtu', '150 Kč', 'sluzby/ortonyxie'],
-    ['Samostatné ošetření zarůstajícího nehtu', 'Bez pedikúry', '350 Kč', 'sluzby/ortonyxie'],
-    ['Aplikace B/S spony (1 ks)', null, '600 Kč', 'sluzby/ortonyxie'],
-    ['Drátová spona Naspan Platinium (1 ks)', null, '900 Kč', 'sluzby/ortonyxie'],
-    ['Ošetření kuřího oka', null, 'od 150 Kč', 'sluzby/kuri-oka-otlaky'],
-];
+$price_main = $price_special = [];
+foreach ($price_items as $__it) {
+    if (empty($__it['list'])) continue;
+    $__row = [$__it['name'], $__it['note'] ?: null, price_label($__it), isset($services[$__it['service']]) ? 'sluzby/' . $__it['service'] : 'cenik'];
+    if ($__it['group'] === 'special') $price_special[] = $__row; else $price_main[] = $__row;
+}
+
+// Ceny u služeb se berou z ceníku, aby se měnily na jednom místě.
+foreach ($services as $__slug => &$__svc) {
+    $__own = array_values(array_filter($price_items, static fn ($i) => $i['service'] === $__slug && !empty($i['list'])));
+    $__svc['variants'] = array_map(static fn ($i) => [$i['name'], price_label($i), $i['note'] ?: null, null], $__own);
+    $__paid = array_filter(array_column($__own, 'price'));
+    $__svc['price'] = $__paid ? 'od ' . number_format(min($__paid), 0, ',', ' ') . ' Kč' : ($__slug === 'domaci-pece' ? 'poradenství' : 'dle domluvy');
+}
+unset($__svc, $__it, $__row, $__own, $__paid, $__slug);
+
+/** Text stránky upravitelný v adminu. */
+function t(string $key): string
+{
+    static $defs = null;
+    if ($defs === null) {
+        $defs = [];
+        foreach (require __DIR__ . '/texts.php' as [, $fields]) {
+            foreach ($fields as $k => $f) $defs[$k] = $f[2];
+        }
+    }
+    $own = content('texts', []);
+    return isset($own[$key]) && $own[$key] !== '' ? $own[$key] : ($defs[$key] ?? '');
+}
 
 /** Jednoduché SVG ikony (outline, 1.4px). */
 function icon(string $name, int $size = 28): string
