@@ -40,19 +40,6 @@ $bento = array_slice($bento, 0, 10);
     </div>
 </section>
 
-<?php $perks = array_values(array_filter(array_map('trim', explode("\n", t('home.salon_list')))));
-if ($perks): ?>
-<div class="ticker">
-    <div class="ticker__track">
-        <?php for ($copy = 0; $copy < 4; $copy++): ?>
-            <ul<?= $copy ? ' aria-hidden="true"' : '' ?>>
-                <?php foreach ($perks as $perk): ?><li><?= e($perk) ?></li><?php endforeach; ?>
-            </ul>
-        <?php endfor; ?>
-    </div>
-</div>
-<?php endif; ?>
-
 <section class="section section--sand">
     <div class="wrap">
         <div class="section-head reveal">

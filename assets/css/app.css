@@ -202,24 +202,16 @@
   body .pk-print { display: block; width: auto; max-width: 100%; height: 275mm; margin: 0 auto; object-fit: contain; }
 }
 
-/* ---------- Oživení: hero, pás s výhodami, lišta na mobilu ---------- */
+/* ---------- Oživení: hero, lišta na mobilu ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .hero__bg { animation: hero-drift 26s ease-in-out infinite alternate; }
   .hero__panel > * { animation: hero-up .9s cubic-bezier(.22,.8,.24,1) both; }
   .hero__panel > :nth-child(2) { animation-delay: .12s; }
   .hero__panel > :nth-child(3) { animation-delay: .24s; }
   .hero__panel > :nth-child(4) { animation-delay: .36s; }
-  .ticker__track { animation: ticker 55s linear infinite; }
-  .ticker:hover .ticker__track { animation-play-state: paused; }
 }
 @keyframes hero-drift { to { scale: 1.09; } }
 @keyframes hero-up { from { opacity: 0; translate: 0 18px; } }
-@keyframes ticker { to { transform: translateX(-50%); } }
-.ticker { overflow: hidden; background: #4A443D; color: #EFE6D8; padding: .95rem 0; }
-.ticker__track { display: flex; width: max-content; }
-.ticker ul { display: flex; margin: 0; padding: 0; list-style: none; }
-.ticker li { display: flex; align-items: center; white-space: nowrap; font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; }
-.ticker li::after { content: ""; width: 7px; height: 7px; margin: 0 2.2rem; border-radius: 50%; background: #B8A590; }
 
 .mbar { display: none; }
 @media (max-width: 820px) {
@@ -276,3 +268,8 @@
   .page-kontakt main * { min-width: 0; }
   .page-kontakt main a[href^="mailto:"], .page-kontakt main a[href^="mailto:"] * { overflow-wrap: anywhere; font-size: min(1em, 5.6vw); }
 }
+
+/* Dekorace v pozadí sekcí: jen jemné kroužky místo 3D koulí */
+.deco.deco.deco { background: none; border: 1px solid rgba(184,165,144,.45); border-radius: 50%; box-shadow: none; filter: none; -webkit-mask: none; mask: none; opacity: .6; animation-name: deco-float; animation-timing-function: ease-in-out; }
+.deco.deco.deco::before, .deco.deco.deco::after { display: none; }
+.deco.deco.deco--pebble { aspect-ratio: 1; height: auto !important; }
