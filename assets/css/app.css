@@ -425,3 +425,38 @@ h3, h4, .pvs__col h3 { font-weight: 500; }
   .rz-diff[open] summary::after { transform: rotate(45deg); background: #3B3631; color: #fff; }
   .rz-diff .pvs { margin: 0 .35rem .35rem; background: #fff; border-radius: 10px; }
 }
+
+/* ---------- Souhrn rezervace: poznámka zleva ---------- */
+.rz-sum__note { text-align: left !important; }
+
+/* ---------- Rozbalení porovnání v rezervaci: stejná karta i na počítači ---------- */
+.rz-diff { margin-top: .9rem; border: 1px solid #E8E0D4; border-radius: 16px; background: #F3EEE6; transition: border-color .25s; }
+.rz-diff:hover { border-color: #B8A590; }
+.rz-diff summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 54px; padding: .6rem .65rem .6rem 1rem; text-decoration: none; font-size: .92rem; font-weight: 500; line-height: 1.3; color: #3B3631; cursor: pointer; }
+.rz-diff summary::-webkit-details-marker { display: none; }
+.rz-diff summary::marker { content: ""; }
+.rz-diff summary::before { display: none; }
+.rz-diff[open] summary { margin-bottom: 0; }
+.rz-diff .pvs { margin: 0 .4rem .4rem; background: #fff; border-radius: 12px; }
+
+/* ---------- Plus kreslený v CSS, aby seděl přesně uprostřed ---------- */
+html body .rz-diff summary::after,
+html body .faq details summary::after,
+html body .d-body .faq details summary::after,
+html body .d-body .faq details[open] summary::after {
+  content: ""; flex: none; position: static; display: block; box-sizing: border-box;
+  width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 50%;
+  --plus: #6B5D4D;
+  background-color: #F4ECE1;
+  background-image: linear-gradient(var(--plus), var(--plus)), linear-gradient(var(--plus), var(--plus));
+  background-size: 12px 1.5px, 1.5px 12px;
+  background-position: center; background-repeat: no-repeat;
+  transition: transform .3s cubic-bezier(.22,.8,.24,1), background-color .3s;
+}
+html body .rz-diff summary::after { background-color: #fff; }
+html body .rz-diff[open] summary::after,
+html body .faq details[open] summary::after,
+html body .d-body .faq details[open] summary::after { --plus: #fff; background-color: #3B3631; transform: rotate(45deg); }
+
+/* ---------- Kontakt: bez proužku nad formulářem ---------- */
+.kt__card::before { display: none !important; }
