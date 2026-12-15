@@ -460,3 +460,25 @@ html body .d-body .faq details[open] summary::after { --plus: #fff; background-c
 
 /* ---------- Kontakt: bez proužku nad formulářem ---------- */
 .kt__card::before { display: none !important; }
+
+/* ---------- Hlavička: zvýraznění po odscrollování ---------- */
+.site-header__inner { border: 1px solid transparent; transition: background .3s, border-color .3s, box-shadow .3s; }
+.site-header.is-scrolled:not(.is-open) .site-header__inner { border-color: #DDD0BF; box-shadow: 0 12px 32px rgba(74,68,61,.22), 0 2px 6px rgba(74,68,61,.1); }
+
+/* ---------- Mobil: nižší hero sekce ---------- */
+@media (max-width: 720px) {
+  .page-head { min-height: 0 !important; padding: 108px 0 1.5rem !important; }
+  .page-head h1 { font-size: 2rem !important; line-height: 1.1; margin-bottom: .35em; }
+  .page-head .lead { font-size: .95rem !important; line-height: 1.5; }
+  .page-head .crumbs { margin-bottom: .6rem; }
+  .d-hero { padding: 104px 0 1.5rem !important; }
+  .d-hero__grid { gap: 1.25rem !important; }
+  .d-hero h1 { font-size: 1.9rem !important; line-height: 1.12; margin-bottom: .6rem; }
+  .d-hero .lead { font-size: .95rem !important; line-height: 1.5; }
+  .d-hero__media img { aspect-ratio: 16/9 !important; border-radius: 20px !important; }
+  .hero { min-height: 500px !important; padding-top: 104px !important; }
+  .hero__panel { padding: 1.2rem 1.1rem !important; border-radius: 22px !important; }
+  .hero__panel h1 { font-size: 1.85rem !important; margin-bottom: .6rem !important; }
+  .hero__panel .hero__lead { font-size: .95rem !important; line-height: 1.5; }
+  .hero__panel .btn-row { margin-top: 1rem !important; }
+}

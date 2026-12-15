@@ -39,7 +39,7 @@ const SETTINGS_DEFAULTS = [
 
 const SITE_NAME  = 'JANA – Přístrojová pedikúra';
 const SITE_SHORT = 'Pedikúra JANA';
-const ASSET_VER  = '102';
+const ASSET_VER  = '103';
 
 /** Adresář, ve kterém web běží (funguje v kořeni i v podsložce). */
 function base(): string
