@@ -14,6 +14,7 @@ Options -Indexes
 
     # Složka s daty (rezervace, hesla) není z webu přístupná
     RewriteRule ^data(/|$) - [F]
+    RewriteRule (^|/)\.git - [F]
 
     # Detail služby: /sluzby/gel-lak -> sluzba.php?s=gel-lak
     RewriteRule ^sluzby/([a-z0-9-]+)/?$ sluzba.php?s=$1 [L,QSA]
